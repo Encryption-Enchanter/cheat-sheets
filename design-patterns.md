@@ -1,5 +1,59 @@
 # 🧩 Design Patterns — Encryption Enchanter
 
+## Repository (01 of 10)
+
+Your service asks the repository for an order and never writes a query itself. All the database code lives in one class, so you can swap in a mock for tests or move to another database without touching your business logic.
+
+```ts
+interface OrderRepo {
+  find(id): Promise<Order>;
+  save(order): Promise<void>;
+}
+
+async function pay(repo, id) {
+  const order = await repo.find(id);
+  order.markPaid();
+  await repo.save(order);
+}
+```
+
+## Factory (02 of 10)
+
+The app asks for a payment provider and the factory decides which one to build from config. When the business adds PayPal next quarter, you change the factory and the rest of the codebase doesn't notice.
+
+```ts
+const providers = {
+  stripe: () => new Stripe(),
+  razorpay: () => new Razorpay(),
+  paypal: () => new PayPal(),
+};
+
+function createPayment(name) {
+  return providers[name]();
+}
+
+const pay = createPayment(config.psp);
+await pay.charge(order);
+```
+
+## Singleton (03 of 10)
+
+Every service gets the same config, logger or cache instance instead of building its own. It's handy for shared resources, but once it turns into a global variable your dependencies get hidden and your tests get harder to write.
+
+```ts
+class Config {
+  static #instance;
+
+  static get() {
+    Config.#instance ??= new Config();
+    return Config.#instance;
+  }
+}
+
+const a = Config.get();
+const b = Config.get(); // a === b
+```
+
 ## Strategy (04 of 10)
 
 Each discount rule lives in its own strategy and checkout picks the right one at runtime. Adding a new promotion means adding one more strategy, not another branch in a method that already knows every rule.
@@ -32,6 +86,20 @@ events.on("OrderPlaced", addPoints);
 events.on("OrderPlaced", trackSale);
 ```
 
+## Builder (06 of 10)
+
+When an object has a dozen optional fields, you set each one by name and call `build()` at the end. Nobody has to remember which of fifteen constructor arguments is the phone number, and `build()` can check the result before you get it.
+
+```ts
+const profile = new ProfileBuilder()
+  .name("Asha")
+  .email("asha@mail.com")
+  .phone("+91 98765 43210")
+  .company("Acme")
+  .notifications({ email: true })
+  .build();
+```
+
 ## Adapter (07 of 10)
 
 Every vendor returns data in its own shape, with different field names, different casing and sometimes XML. The adapter translates each one into the format your app expects, so an API change upstream only touches the adapter.
@@ -46,6 +114,21 @@ class RazorpayAdapter {
     };
   }
 }
+```
+
+## Decorator (08 of 10)
+
+Caching, logging, metrics and auth each wrap the product service instead of living inside it. You stack the wrappers you need and the core service keeps doing its one job. Middleware in most backend frameworks works this way.
+
+```ts
+let products = new ProductService();
+
+products = withCache(products);
+products = withLogging(products);
+products = withMetrics(products);
+products = withAuth(products);
+
+await products.get("sku_42");
 ```
 
 ## CQRS (09 of 10)
@@ -63,6 +146,22 @@ async function updateProfile(cmd) {
 async function getProfile(id) {
   return readDb.profiles.find(id);
 }
+```
+
+## Circuit Breaker (10 of 10)
+
+After five failures the breaker opens and calls fail fast with a fallback instead of waiting on timeouts. After 30 seconds it lets a few test calls through, and it closes again once the service has recovered.
+
+```ts
+// closed -> open -> half-open
+const breaker = new Breaker(pay, {
+  failureThreshold: 5,
+  resetTimeout: 30_000,
+});
+
+breaker.fallback(() => queueForRetry());
+
+await breaker.fire(order);
 ```
 
 ---
