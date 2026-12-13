@@ -37,6 +37,16 @@ How to answer: not one vague line, but a clear definition with the mechanism and
 ❌ "One is relational."
 ✅ SQL databases use structured tables and relationships; NoSQL databases are more flexible for document, key-value or wide-column data models, depending on the use case.
 
+## `==` vs `===` in JavaScript?
+
+❌ "`===` is stricter."
+✅ `==` compares after type coercion. `===` compares both value and type, so there are no surprises.
+
+## `let` vs `const` vs `var`?
+
+❌ "const cannot change."
+✅ `var` is function-scoped and can be hoisted in confusing ways. `let` and `const` are block-scoped, and `const` prevents reassignment of the binding.
+
 ---
 
 *Compiled from study material collected by Radu; original series by DataWarlord Official (@datawarlord_official).*
