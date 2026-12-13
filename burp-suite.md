@@ -38,6 +38,17 @@ browser → Burp → website
 - **Extensions (BApp Store)** — add free community add-ons
 - **Dashboard** — running tasks and the event log
 
+## 5. Keyboard shortcuts (default, Windows/Linux)
+
+| Shortcut | Action |
+| :--- | :--- |
+| `Ctrl+R` | Send request to Repeater |
+| `Ctrl+I` | Send request to Intruder |
+| `Ctrl+Space` | Send it (in Repeater) |
+| `Ctrl+F` | Forward an intercepted request |
+| `Ctrl+T` | Turn intercept on or off |
+| `Ctrl+Shift+B` | Base64-decode the selected text |
+
 ## 6. Repeater workflow
 
 1. **Right-click > Send to Repeater** — copy a request from HTTP history
@@ -73,6 +84,17 @@ Mark where the payloads go with `§` markers, then pick how the lists are combin
 | `302` | Redirect (often after a login) |
 | `403` | Forbidden |
 | `500` | Server error (something broke) |
+
+## 10. Beginner examples — common tests & what they show
+
+| Test | What it checks |
+| :--- | :--- |
+| `?id=1` → `?id=2` | Can you see someone else's data? (broken access control / IDOR) |
+| `price=100` → `price=1` | Does the server re-check the price, or trust the client? |
+| Delete the Cookie header | Does the page still load without authentication? |
+| `name=test'` | A database error hints at SQL injection |
+| `q=<b>hi</b>` | Bold text back? The input isn't encoded (possible XSS) |
+| `role=user` → `role=admin` | Can you give yourself more access? (privilege escalation) |
 
 ## Short reference
 

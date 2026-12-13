@@ -44,6 +44,66 @@ The functions I use in all my security projects.
 - `from datetime import datetime` — Import datetime
 - `datetime.now()` — Current date and time
 
+## 🐍 Python basics for cyber
+
+**Basics**
+
+- `print("hi")` — Show text on screen
+- `port = 22` — Store a value in a variable
+- `input()` — Read what the user types
+- `len(x)` — How long something is
+
+**Strings**
+
+- `s.split()` — Split into words
+- `s.strip()` — Trim spaces and newlines
+- `s.lower()` — Make it lowercase
+- `f"{ip}:{port}"` — Build text with an f-string
+- `"admin" in s` — Is it in the text?
+- `s.encode()` — Text to bytes
+
+**Files**
+
+- `open("auth.log")` — Open a file
+- `f.read()` — Read the whole file
+- `f.readlines()` — List of lines
+- `with open(...) as f:` — Auto-close the file when done
+
+**Lists & dicts**
+
+- `ips.append(x)` — Add to a list
+- `for ip in ips:` — Loop over items
+- `d.get("user")` — Read a dict key safely
+- `sorted(ips)` — Sorted copy
+
+**Important functions**
+
+- `print()` — Display text or variables
+- `len()` — Get length of an object
+- `input()` — Receive user input
+- `open()` — Open a file (like a log)
+- `range()` — Generate a sequence of numbers
+- `split()` — Split a string
+- `join()` — Combine into a string
+- `int()` — Convert to integer
+- `encode()` — Convert text to bytes
+
+**Modules for cyber**
+
+- `import os` — Files, folders, paths
+- `import socket` — Network connections
+- `import hashlib` — Hash a file
+- `import re` — Find patterns in text
+- `import json` — Read JSON data
+
+**Run it**
+
+- `python3 scan.py` — Run a script
+- `pip install requests` — Add a library
+- `python3 -m venv env` — New virtual environment
+
 ---
+
+*Python basics compiled from study material collected by Radu; original cheat sheets by @cyber.dojo.app (Cyber Dojo).*
 
 Made by Encryption Enchanter — Petcu Radu Valentin
