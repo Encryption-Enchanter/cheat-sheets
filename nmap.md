@@ -97,7 +97,9 @@ Example: `nmap -sS -p 22,80 10.0.0.5 -oN scan.txt`
 
 **Common scan techniques:** `-sS` TCP SYN ("stealth"), fast, default as root · `-sT` TCP connect, no root needed · `-sU` UDP scan, slower · `-sA` TCP ACK scan, maps firewall rules.
 
-**Timing:** `-T0` to `-T5` timing templates (0 paranoid/slowest → 5 insane/fastest; `-T4` is the common fast choice).
+**Host discovery:** `-sn` ping sweep only · `-Pn` skip discovery, treat host as up · `-PS22,80` TCP SYN ping on chosen ports · `-PA80` TCP ACK ping · `-PR` ARP ping (local network only) · `-n` no DNS lookups (faster).
+
+**Timing:** `-T0` Paranoid, extremely slow · `-T1` Sneaky, very slow · `-T2` Polite, slower, less bandwidth · `-T3` Normal, default · `-T4` Aggressive, faster, good on reliable networks · `-T5` Insane, very fast, can miss results.
 
 **Beginner examples:** `nmap -A 10.0.0.5` versions+OS+scripts+traceroute · `nmap -sV -p 80,443 10.0.0.5` web service versions · `nmap -O 10.0.0.5` guess the OS · `nmap -sC -sV -oA lab 10.0.0.0/24` default scripts + versions, saved · `nmap -sn 10.0.0.0/24` hosts up, no port scan · `nmap -T4 -F 10.0.0.0/24` quick subnet scan.
 
