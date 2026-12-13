@@ -164,6 +164,76 @@ Work the checks in order; each rules out one cause:
 
 Document what you find at each step — in a SOC, that record is your evidence trail. Attackers cause exactly these symptoms: a rogue DHCP server handing out a wrong gateway, a malicious static route. Troubleshooting skill and investigation skill are the same skill applied to different causes.
 
+## Routing tables and the three kinds of routes
+
+A **routing table** is the router's map: destination network, subnet mask, next hop or outgoing interface, route type and metric. The router matches the destination IP **longest match first** (a /24 beats a /16); if nothing matches, it uses the default route; if there is none, the packet is dropped. The router does not care about the source.
+
+| Destination | Mask | Next hop | Interface | Type | Metric |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 192.168.10.0 | 255.255.255.0 | Directly connected | eth0 | Connected | 0 |
+| 192.168.20.0 | 255.255.255.0 | Directly connected | eth1 | Connected | 0 |
+| 10.10.10.0 | 255.255.255.0 | 192.168.20.2 | eth1 | Static | 1 |
+| 0.0.0.0 | 0.0.0.0 | 192.168.20.2 | eth1 | Default | 1 |
+
+- **Connected routes** — networks the router is physically attached to; appear automatically when an interface is configured and up
+- **Static routes** — typed in manually; simple and predictable, best for small networks or backup paths; weakness: if the path fails, nobody updates them
+- **Default route** — 0.0.0.0/0, "all other destinations"; how a small network reaches the whole internet; belongs at the edge, toward the ISP
+
+> Routes control which paths traffic can take. A stray static route can create an unauthorized path between networks; attackers with router access add routes to redirect traffic. Audit routing tables like firewall rules: every entry should have a known reason to exist.
+
+## The default gateway, deeper
+
+The gateway must be **on the same subnet** as the device, because the device must reach it directly at Layer 2 before any routing happens. A wrong or missing gateway means no outbound traffic — and also a hardening technique. If an attacker changes a device's gateway to their own machine, they intercept all off-subnet traffic (gateway-based man-in-the-middle). SOC analysts check gateway settings when a host's traffic goes somewhere unexpected.
+
+## Limitations of NAT
+
+- **NAT is not a firewall.** It does not inspect traffic, block attacks, or enforce policy — it only rewrites addresses. The firewall in the home router blocks unsolicited inbound traffic, not NAT
+- NAT breaks protocols that carry IP addresses inside their data (older VPN/voice), unless an ALG helper fixes them
+- Hosting from inside needs port-forwarding rules, which punch holes that must be managed
+- Translation tables are finite; a flood of connections can fill the table and deny service to legitimate users
+- NAT hides internal structure (obscurity, not security) and complicates investigations: identifying a subscriber needs exact timestamps and ports
+
+## Defensive configuration checklist (routers)
+
+- Unique strong admin password and non-default username on every router
+- Disable WAN-side remote administration; manage from LAN or VPN only
+- Disable Telnet and HTTP management; SSH and HTTPS only
+- Update firmware on a schedule and verify the update applied
+- Every routing-table entry documented; remove stale static routes
+- ACLs enforce segmentation: only required traffic crosses between subnets
+- ACL rules ordered specific → general, reviewed after every change
+- Default route only where it belongs (toward the ISP); internal routers route explicitly
+- Router logs (logins, config changes, ACL denies) sent to a central SIEM
+- Back up configurations and test restoring them
+- Home routers: change the default Wi-Fi password, check for unknown connected devices
+
+> A router you cannot log into securely is a router you do not really control. Management-plane security comes before data-plane filtering.
+
+## Routers in security work
+
+- **Segmentation via routing** — separate subnets with a router between them create boundaries where ACLs and firewalls can be enforced; without routed boundaries, one compromised machine threatens all
+- **Route misconfiguration risks** — wrong/missing/overly broad routes open unauthorized paths or blackhole traffic; route hijacking redirects traffic with false announcements
+- **Exposed management interfaces** — an admin page reachable from the internet invites brute-force; Shodan-style scanning finds these constantly
+- **SOC use** — routing knowledge turns an IP pair into a physical path with log sources at each hop
+- **Pentest use (authorized only)** — local route tables and traceroute map reachable subnets; each discovered route expands the in-scope map. Never without written authorization and a defined scope
+
+## TCP vs UDP
+
+TCP trades speed for reliability; UDP trades reliability for speed. File downloads use TCP (every byte must arrive); DNS uses UDP (a quick question, retry is cheap); live video uses UDP (a lost frame from half a second ago is pointless to resend).
+
+Most attacks and defenses are TCP-aware: port scans probe TCP, firewalls track TCP state, IDS reassemble TCP streams. UDP has no connection state and is harder to track — which is why **DNS tunneling** (hiding stolen data inside DNS queries) is a classic attacker technique.
+
+## Why this matters for analysts
+
+- IP addresses appear in firewall logs; reading a log starts with internal vs external
+- MAC addresses matter in local troubleshooting; the ARP table reveals impersonation
+- Subnet knowledge defines network boundaries for scoping, rules and monitors
+- Gateways are choke points: natural places for firewalls, logging, inspection
+- Encapsulation layers locate problems: "IP right, MAC wrong" = local; "MAC right, IP unexpected" = routing or spoofing
+- Addressing mistakes are security mistakes
+
+> When you inherit any network, first document its addressing: subnets, gateways, which addresses are public. You cannot defend a network you cannot map.
+
 ---
 
 *Compiled from study material collected by Radu; original playbook pages by @tnjokersec.*
