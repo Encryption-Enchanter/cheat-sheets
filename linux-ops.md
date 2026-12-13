@@ -219,6 +219,16 @@ Four commands show where a request stops. Check in order — the first step that
 
 ---
 
+## 🌐 Network down? Don't panic
+
+| Step | Command | What it tells you |
+| :--- | :--- | :--- |
+| 1. Is anything even answering? | `ping -c 4 8.8.8.8` | Splits the problem in two fast: if an IP answers, your link is alive. If nothing comes back, stop blaming the app |
+| 2. What address do I really have? | `ip a` | Lists every interface with its IP and state. No address, or the wrong one, means the problem is on this box. A 169.254.x.x address means DHCP never answered |
+| 3. Who is listening on which port? | `ss -tulpn` | Every open listening port and the program that owns it. Service up but unreachable? Check it is listening where you think — 127.0.0.1 means local only, 0.0.0.0 means the world |
+| 4. Is DNS the culprit? | `dig example.com +short` | Asks a DNS server what IP sits behind a name. Ping works by IP but not by name? That is DNS — the cause more often than anyone admits |
+| 5. Ask the website directly | `curl -I https://example.com` | Fetches only the response headers. Status code in one line: 200 is fine, 502 is a broken backend, 403 is a permissions wall |
+
 ## 🔎 Find anything fast
 
 | Tool | Command | What it does |
