@@ -75,6 +75,30 @@ Switch(config-if)# ip dhcp snooping limit rate 5
 
 > ⚠️ All ports are untrusted by default — if you forget the trust port, nobody gets an IP address.
 
+## 🛡️ Dynamic ARP Inspection (DAI) — stop ARP spoofing
+
+DAI validates ARP packets against the DHCP snooping binding table and blocks forged ARP messages on untrusted ports — the defence against ARP spoofing / man-in-the-middle on the LAN. Valid ARP is allowed, invalid ARP is blocked.
+
+```
+SW1(config)# vlan 10
+SW1(config)# ip dhcp snooping
+SW1(config)# ip dhcp snooping vlan 10
+SW1(config)# ip arp inspection vlan 10
+SW1(config)# interface fa0/24
+SW1(config-if)# switchport mode trunk
+SW1(config-if)# ip dhcp snooping trust
+SW1(config-if)# ip arp inspection trust
+SW1(config)# interface fa0/1
+SW1(config-if)# switchport mode access
+SW1(config-if)# switchport access vlan 10
+SW1(config-if)# ip arp inspection limit rate 15
+```
+
+- DAI depends on DHCP snooping: the binding table (IP ↔ MAC ↔ port) is its source of truth, so enable snooping first
+- Trunk/uplink ports are **trusted** for both snooping and ARP inspection
+- Access ports stay untrusted; `ip arp inspection limit rate 15` rate-limits ARP on them
+- Static-IP hosts need static ARP ACL entries, or DAI will block them
+
 ## 🧪 Lab: DNS server configuration in Packet Tracer
 
 1. Build the topology: DNS server + switch + PCs/laptops, cabled to the switch
