@@ -255,6 +255,21 @@ User must log out and back in for group changes to take effect. **Common groups:
 - Linux is case-sensitive: `Documents` ≠ `documents`. Tab autocompletes folder names
 - ⚠️ No Recycle Bin in Linux by default — `rm -r` deletes permanently
 
+## ⌨️ Terminal shortcuts
+
+| Shortcut | Action | Shortcut | Action |
+| :--- | :--- | :--- | :--- |
+| Ctrl + Alt + T | Open terminal | Ctrl + Shift + T | New terminal tab |
+| Ctrl + Shift + W | Close tab | Ctrl + Shift + C / V | Copy / paste in terminal |
+| Ctrl + L | Clear screen | Ctrl + C | Stop/cancel command |
+| Ctrl + D | Exit shell / end input | Ctrl + Z | Suspend command |
+| Ctrl + A / E | Beginning / end of line | Ctrl + U / K | Delete to beginning / to end |
+| Ctrl + W | Delete previous word | ↑ / ↓ | Command history |
+| Tab | Autocomplete | Tab ×2 | Show all possibilities |
+| Ctrl + Alt | Release mouse/keyboard from a VMware guest | | |
+
+> In the terminal, Ctrl + C stops a command — copying is Ctrl + Shift + C.
+
 *Compiled from study material collected by Radu; original series by DataWarlord Official (@datawarlord_official), filesystem deep-dive by SecureByDefault (@securebydefault.io), terminal/navigation/user-management charts by @linux_learning_hub.*
 
 Made by Encryption Enchanter — Petcu Radu Valentin
