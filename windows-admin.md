@@ -101,8 +101,124 @@ UEFI Secure Boot prevents unauthorised OS from loading and ensures system integr
 
 > ⭐ Exam tip: BIOS is older; UEFI is newer, faster and more secure.
 
+## MBR vs GPT and disk partitioning
+
+Partitioning divides a physical disk into logical sections (partitions) — organising data, installing multiple OS, improving disk management.
+
+**MBR** (Master Boot Record) is the traditional scheme: boot loader and partition table in the first sector (512 bytes). **GPT** (GUID Partition Table) is modern: partition info in multiple locations, more robust.
+
+| Point | MBR | GPT |
+| :--- | :--- | :--- |
+| Partition limit | Up to 4 primary (or 3 primary + 1 extended) | Many more partitions |
+| Disk size | Up to 2 TB | Larger than 2 TB (up to 9.4 ZB) |
+| Boot mode | Legacy BIOS | UEFI |
+| Reliability | Less reliable, single copy | Backup partition table at end of disk |
+
+**GPT layout:** **ESP** (EFI System Partition) stores UEFI boot files · **MSR** (Microsoft Reserved) do not delete · **Primary** install Windows and store data · **Recovery** Windows Recovery Environment (WinRE). Manage partitions with Disk Management (`diskmgmt.msc`).
+
+> For modern Windows installations, UEFI + GPT is recommended.
+
+## Windows boot process
+
+1. **Power On** — system receives power, CPU starts execution
+2. **Firmware (BIOS/UEFI)** — POST (Power-On Self Test), initialises hardware
+3. **Boot Manager** — BIOS uses MBR, or UEFI loads Boot Manager from the EFI System Partition
+4. **BCD** (Boot Configuration Data, `\Boot\BCD`) — boot entries and options
+5. **Winload** (`winload.efi` / `winload.exe`) — loads required files, prepares the OS environment
+6. **Kernel loading** — kernel (`ntoskrnl.exe`), drivers and HAL into memory
+7. **Services & Session Manager** — `smss.exe` starts, services initialise, user session created
+8. **Login screen** — `logonui.exe`; after authentication, user profile loads
+
+**Common boot issues:** boot device not found · BCD missing/corrupt · missing or corrupt `winload.efi`/kernel files · incompatible or bad drivers · bad sectors or file system corruption.
+
+> Keep regular backups and create restore points to recover from boot problems.
+
+## WinRE, imaging and deployment basics
+
+**WinRE** (Windows Recovery Environment) troubleshoots and repairs Windows; boots from installation media or local disk. Tools: Startup Repair, System Restore, Command Prompt, Uninstall Updates, Reset this PC, System Image Recovery.
+
+**Sysprep** prepares a Windows installation for imaging/deployment by removing device-specific information: `/generalize /oobe /shutdown` before capturing the image.
+
+**Imaging** captures the exact state of an installation (OS, apps, settings, data). Tools: DISM, WBAdmin, Clonezilla. Capture (WIM/VHD) and Apply (deploy to target).
+
+**PXE Boot** (Preboot eXecution Environment) boots from a server over the network; requires DHCP, TFTP and WDS.
+
+| Method | Purpose | Key components | Best used for |
+| :--- | :--- | :--- | :--- |
+| Imaging (WIM/VHD) | Capture & deploy OS | DISM, WinPE, Image | Mass OS deployment |
+| Sysprep | Generalize for reuse | Sysprep.exe | Before capturing image |
+| PXE Boot | Network boot clients | DHCP, TFTP, WDS | Network deployments |
+| MDT | Automate deployments | MDT, WDS, ADK | Enterprise OS deployment |
+| Autopilot | Cloud-first deployment | Intune, Entra ID | Modern devices (cloud) |
+| SCCM/MECM | Manage & deploy | SCCM, DP, Client | Large enterprise management |
+
+**MDT** (Microsoft Deployment Toolkit): Deployment Share, Task Sequence, Rules, Drivers, Applications; uses WinPE; works with WDS and AD. **Autopilot**: cloud-based for Windows 10/11, device registration + profile in Intune, zero-touch or user-driven, needs internet and Entra ID. **SCCM/MECM** (ConfigMgr): Site Server, DP, SQL DB, Clients; OS deployment, software distribution, patch management, inventory, reporting; on-prem and cloud.
+
+**Typical flow:** Plan → Prepare → Capture → Deploy → Configure → Support. Always test your image in a VM before large-scale deployment.
+
+## Active Directory introduction
+
+**Active Directory (AD)** is Microsoft's directory service for Windows domain networks: it stores information about objects on the network and makes it available to authorised users and administrators. **AD DS** (Active Directory Domain Services) is the core service in Windows Server managing users, computers and resources.
+
+**Purpose:** centralised management of users, computers and resources; secure authentication and authorisation; simpler administration; policy management across the organisation. **Authentication** verifies identity at logon; **authorisation** determines what resources users may access.
+
+**Major components:** **Domain Controller (DC)** server storing AD data and authenticating users · **Users** individual accounts · **Computers** devices joined to the domain · **Groups** collections for easier management and permissions · **Policies (GPOs)** configure user and computer settings.
+
+## Domain, tree and forest
+
+- **Domain** — logical grouping of objects sharing a common database and security boundary (e.g. `ashramacademy.local`)
+- **Tree** — one or more domains sharing a contiguous namespace, with automatic two-way transitive trust (root + `sales.ashramacademy.local`, `hr.ashramacademy.local`)
+- **Forest** — highest level; collection of one or more trees; own schema, configuration and global catalog; trees can have non-contiguous namespaces and still trust each other
+
+All domains in a forest share the same **schema** (object types and attributes). Forests manage multiple trees/namespaces, separate administrative control, allow mergers/acquisitions, and provide a clear security boundary.
+
+| Feature | Domain | Tree | Forest |
+| :--- | :--- | :--- | :--- |
+| Definition | Logical grouping of objects | One or more domains, contiguous namespace | One or more trees |
+| Namespace | Part of a tree's namespace | Shares contiguous namespace | May have non-contiguous namespace |
+| Trust | N/A | Automatic two-way transitive within tree | Two-way trust between trees |
+| Schema | Uses forest schema | Uses forest schema | Own schema |
+
+## Domain Controller and domain join
+
+A **Domain Controller** authenticates users and computers, stores and manages the directory database, and applies security policies. Key functions: authentication, policy application (Group Policies), directory database (users, groups, computers, OUs).
+
+**Domain join:** 1. Client asks DNS to locate a DC → 2. DNS returns the DC's IP → 3. Client contacts DC, sends authentication request → 4. DC validates credentials and permissions → 5. Computer account created in AD → 6. Restart, log in with domain credentials.
+
+> Always ensure DNS is configured correctly on the client — without proper DNS, domain join fails because the computer cannot locate the Domain Controller.
+
+## AD Users and Computers (ADUC) and OUs
+
+**ADUC** is an MMC snap-in to manage users, groups, computers and Organizational Units in AD DS. **Users** represent people, **Computers** represent joined devices, **OUs** are containers organising objects for management, delegation and Group Policy.
+
+**Why OUs:** logical structure; permissions/admin control delegated at OU level; GPOs linked to OUs; easier management and scalability. Example: `OU=HR` (Employees, Managers), `OU=IT` (Servers, Workstations), `OU=Sales` (Domestic, International).
+
+**Common ADUC tasks:** create/modify/disable/delete user accounts; reset passwords; create and manage security groups; add computers to the domain; move objects between OUs; delegate control of OUs; link GPOs; enable/disable accounts; view/modify object properties; search for objects.
+
+> Use OUs and groups instead of individual settings for better security and easy management.
+
+## Users and groups
+
+A **user** is an individual allowed to access a computer/network, with a profile, permissions, settings and unique credentials. A **group** is a collection of users — assign permissions to groups, members inherit them.
+
+**Security groups** manage access to files, folders, printers and applications (assign permissions). **Distribution groups** send email to many users at once; no access permissions.
+
+**Group scopes:** **Local** exists on one computer, manages local resources (Administrators on a server) · **Global** users from its own domain, manages access within a domain (Finance_Users) · **Universal** users/groups from any domain in the forest, access across domains (All_Employees).
+
+**Best practice:** assign permissions to groups, not individual users; least privilege; organise by roles and responsibilities; regularly review membership and permissions.
+
+## Trust relationships and Global Catalog
+
+A **trust relationship** is a secure link between two AD domains (or forests) allowing users from one domain to access resources in another. Needed for resource sharing, multi-domain administration, mergers and acquisitions.
+
+> Trust does not automatically mean full access — permissions are still controlled by ACLs on resources.
+
+**By direction:** **One-way** access in one direction only (A trusts B: users in A can access B, not vice versa) · **Two-way** access both directions. **By transitivity:** **Transitive** A trusts B and B trusts C → A automatically trusts C · **Non-transitive** limited to the specified domain only.
+
+A **Global Catalog (GC)** is a special domain controller storing a partial replica of every object in the entire forest: all user objects (name, logon, email, phone), universal group membership, domain/configuration/schema naming context, partial attribute set (PAS). Enabled on at least one DC in each domain.
+
 ---
 
-*Compiled from study material collected by Radu; original handwritten notes series, pages 3–9 of 18.*
+*Compiled from study material collected by Radu; original handwritten notes series, pages 3–18 of 18.*
 
 Made by Encryption Enchanter — Petcu Radu Valentin
