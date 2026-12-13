@@ -10,6 +10,7 @@ All the commands I use daily in cybersecurity, gathered in one place.
 - 🗺️ [`nmap.md`](nmap.md) — Network scanning commands
 - 🔧 [`git-commands.md`](git-commands.md) — Git & GitHub commands
 - 🐍 [`python-security.md`](python-security.md) — Useful Python functions for security
+- 🔤 [`cybersecurity-acronyms.md`](cybersecurity-acronyms.md) — 99 cybersecurity acronyms by category
 
 ## Why?
 
