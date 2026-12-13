@@ -226,8 +226,18 @@
 
 **Identity & access:** **MFA** logging in with two or more proofs, like a password plus a code · **IAM** controls who people are and what they are allowed to reach · **Least Privilege** give each person only the access they need, nothing more · **SSO** one login that gets you into many apps · **RBAC** access is granted by job role rather than person by person.
 
+## 15. Modern additions
+
+| Term | What it means |
+| :--- | :--- |
+| **JIT** | Just-in-Time access — privileges granted only when needed, then removed |
+| **A2A** | Agent2Agent — protocol for AI agents to communicate with each other |
+| **LLM** | Large Language Model — the AI behind chatbots and agents |
+| **DH** | Diffie-Hellman — key exchange over an insecure channel |
+| **XOR** | Exclusive OR — bitwise operation at the heart of many ciphers |
+
 ---
 
-*Compiled from study material collected by Radu; original lists by @cyber.dojo.app (Cyber Dojo), DeanCyber.tech and NextGen IT (@nextgen.it69).*
+*Compiled from study material collected by Radu; original lists by @cyber.dojo.app (Cyber Dojo), DeanCyber.tech, NextGen IT (@nextgen.it69) and CyberWithKhalid.*
 
 Made by Encryption Enchanter — Petcu Radu Valentin
