@@ -98,6 +98,111 @@ Windows stores every network you ever joined — and the password is readable in
 
 All free from Microsoft Sysinternals (learn.microsoft.com/sysinternals).
 
+## 🪟 74 Windows commands reference
+
+Open Command Prompt: **Win + R → cmd → Enter**.
+
+### Network & system basics
+
+| Command | Purpose | Example |
+| :--- | :--- | :--- |
+| `ipconfig` | IP configuration | `ipconfig /all` |
+| `systeminfo` | System information | `systeminfo` |
+| `netstat` | Network statistics | `netstat -ano` |
+| `whoami` | Current user | `whoami` |
+| `getmac` | MAC address (`/v` verbose) | `getmac /v` |
+| `hostname` | Computer name | `hostname` |
+| `ver` | Windows version | `ver` |
+| `winver` | Windows version and build | `winver` |
+| `ping` | Test connectivity | `ping -n 4 example.com` |
+| `tracert` | Trace route | `tracert example.com` |
+| `nslookup` | Query DNS | `nslookup example.com` |
+| `tasklist` | Running processes | `tasklist` |
+| `taskkill` | End a process (`/IM` image name, `/F` force) | `taskkill /IM notepad.exe /F` |
+
+### Files, folders & disks
+
+| Command | Purpose | Example |
+| :--- | :--- | :--- |
+| `sfc` | Scan and repair system files | `sfc /scannow` |
+| `chkdsk` | Check disk for errors | `chkdsk C:` |
+| `diskpart` | Manage disks and partitions | `diskpart` then `list disk` |
+| `format` | Format a drive | `format /?` |
+| `xcopy` | Copy files and directories | `xcopy C:\source D:\dest /E` |
+| `robocopy` | Advanced file copy | `robocopy C:\source D:\dest /E` |
+| `dir` | List files and directories | `dir C:\` |
+| `cd` | Change directory | `cd C:\Users` |
+| `md` | Create directory | `md NewFolder` |
+| `rd` | Remove directory | `rd OldFolder` |
+| `del` | Delete files | `del C:\file.txt` |
+| `copy` | Copy files | `copy C:\file.txt D:\` |
+| `move` | Move files | `move C:\file.txt D:\` |
+| `ren` | Rename | `ren oldname.txt newname.txt` |
+| `type` | Display text file | `type C:\file.txt` |
+| `find` | Search text in files | `find "error" C:\log.txt` |
+| `findstr` | Search strings in files | `ipconfig /all \| findstr DNS` |
+| `sort` | Sort file contents | `sort < names.txt` |
+| `comp` | Compare two files | `comp file1.txt file2.txt` |
+| `fc` | Compare files, show differences | `fc file1.txt file2.txt` |
+
+### Administration & services
+
+| Command | Purpose | Example |
+| :--- | :--- | :--- |
+| `tree` | Directory structure, graphically | `tree C:\` |
+| `attrib` | Change file attributes | `attrib +r C:\file.txt` |
+| `cipher` | File encryption (EFS) | `cipher /e C:\SecretFolder` |
+| `compact` | File compression | `compact /c C:\folder` |
+| `powercfg` | Power settings | `powercfg /energy` |
+| `shutdown` | Shut down or restart | `shutdown /?` |
+| `gpupdate` | Update Group Policy | `gpupdate /force` |
+| `gpresult` | Group Policy results | `gpresult /r` |
+| `net user` | Manage user accounts | `net user` |
+| `net localgroup` | Manage local groups | `net localgroup Administrators` |
+| `net start` | Start a service | `net start "Print Spooler"` |
+| `net stop` | Stop a service | `net stop "Print Spooler"` |
+| `netsh` | Network configuration | `netsh wlan show profiles` |
+| `sc` | Manage Windows services | `sc query` |
+| `reg` | Manage registry | `reg query HKLM\Software` |
+| `runas` | Run as a different user | `runas /user:Admin cmd` |
+| `schtasks` | Schedule commands and programs | `schtasks /query` |
+
+### System information & management
+
+| Command | Purpose | Example |
+| :--- | :--- | :--- |
+| `wmic` | Legacy WMI tool — deprecated, use PowerShell CIM cmdlets | `wmic os get Caption,Version` |
+| `assoc` | File extension associations | `assoc .txt` |
+| `ftype` | File types | `ftype txtfile` |
+| `driverquery` | Installed device drivers | `driverquery` |
+| `msinfo32` | System information | `msinfo32` |
+| `mmc` | Microsoft Management Console | `mmc` |
+| `eventvwr` | Event Viewer | `eventvwr` |
+| `services.msc` | Services console | `services.msc` |
+
+**Modern PowerShell alternatives:** `Get-CimInstance Win32_OperatingSystem` (OS details) · `Get-CimInstance Win32_BIOS` (BIOS) · `Get-CimInstance Win32_ComputerSystem` (computer).
+
+### Windows tools & command-line essentials
+
+| Command | Purpose | Example |
+| :--- | :--- | :--- |
+| `devmgmt.msc` | Device Manager | `devmgmt.msc` |
+| `diskmgmt.msc` | Disk Management | `diskmgmt.msc` |
+| `taskmgr` | Task Manager | `taskmgr` |
+| `perfmon` | Performance Monitor | `perfmon` |
+| `resmon` | Resource Monitor | `resmon` |
+| `msconfig` | System Configuration | `msconfig` |
+| `control` | Control Panel | `control` |
+| `mstsc` | Remote Desktop Connection | `mstsc` |
+| `cleanmgr` | Disk Cleanup | `cleanmgr` |
+| `defrag` | Analyse drive fragmentation | `defrag C: /A` |
+| `fsutil` | List drives | `fsutil fsinfo drives` |
+| `path` | Display or set PATH | `path` |
+| `set` | Environment variables | `set` |
+| `echo` | Display text | `echo Hello World` |
+| `cls` | Clear the screen | `cls` |
+| `query` | List session-host processes | `query process *` |
+
 ---
 
 *Compiled from study material collected by Radu; original posts by @mramaechina, @3s.cop.laptops.an and @cyberwithjohann.*
