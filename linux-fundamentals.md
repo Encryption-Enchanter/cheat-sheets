@@ -270,6 +270,24 @@ User must log out and back in for group changes to take effect. **Common groups:
 
 > In the terminal, Ctrl + C stops a command — copying is Ctrl + Shift + C.
 
+**More essentials:** Ctrl + R search earlier commands (reverse history search) · `!!` run the previous command again (classic: `sudo !!`) · `exit` close the current shell · `jobs` display shell jobs · `bg` continue a paused job in the background · `fg` return a job to the foreground
+
+## 📦 File packing & compression
+
+| Command | What it does |
+| :--- | :--- |
+| `tar cf archive.tar files/` | Bundle files into an archive |
+| `tar xf archive.tar` | Unpack an archive |
+| `tar tf archive.tar` | View archived file names |
+| `gzip file` | Compress a file as `.gz` |
+| `gunzip file.gz` | Restore a compressed file |
+
+Common combo: `tar czf archive.tar.gz files/` create compressed · `tar xzf archive.tar.gz` extract compressed.
+
+## ⚙️ Process management
+
+`ps aux` list all running processes · `kill PID` request process termination · `killall name` stop processes matching a name · `jobs` / `bg` / `fg` shell job control (above)
+
 *Compiled from study material collected by Radu; original series by DataWarlord Official (@datawarlord_official), filesystem deep-dive by SecureByDefault (@securebydefault.io), terminal/navigation/user-management charts by @linux_learning_hub.*
 
 Made by Encryption Enchanter — Petcu Radu Valentin
