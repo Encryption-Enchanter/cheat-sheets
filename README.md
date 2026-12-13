@@ -18,6 +18,7 @@ All the commands I use daily in cybersecurity, gathered in one place.
 - 🐧 [`linux-fundamentals.md`](linux-fundamentals.md) — Linux basics: directory structure, essential commands, permissions, CRUD, Vim, DevOps tools
 - 🤖 [`genai-project-structure.md`](genai-project-structure.md) — Generative AI / LLM project folder layout
 - 🪟 [`windows-commands.md`](windows-commands.md) — Windows diagnostics commands + System32 vs SysWOW64
+- 🕷️ [`burp-suite.md`](burp-suite.md) — Burp Suite beginner guide: proxy, repeater, intruder, decoder
 
 ## Why?
 
