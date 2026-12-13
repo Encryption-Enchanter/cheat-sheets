@@ -223,8 +223,15 @@ Essential Kali tools organised by category, with the command that starts each on
 - `-mc 200,401,403` — Filter status codes; `-path /robots.txt` / `-path /sitemap.xml` — find those files
 - `-http2` — HTTP/2 support; `-rt` response times; `-favicon` favicon hashes; `-hash simhash` content fingerprint; `-jarm` TLS (JARM) fingerprint; `-ss` screenshots; `-json -o http.jsonl` structured export
 
+## 🦈 Wireshark — follow the traffic
+
+- Capture on your interface, then filter: `ftp` shows only FTP traffic
+- **Right-click a packet → Follow → TCP Stream** to read the whole conversation in order
+- Classic lesson: FTP sends username and password in **plain text** — in the capture you can read the login directly (`USER`, `PASS`, "230 Login successful"). That is why SFTP/FTPS exist.
+- Useful filters: `http`, `dns`, `tcp.port == 21`, `ip.addr == 192.168.1.10`
+
 ---
 
-*Compiled from study material collected by Radu; original series by Anastasis Vasileiadis (@anastasis_king) and @mramaechina, Windows list by @fsocietysector.*
+*Compiled from study material collected by Radu; original series by Anastasis Vasileiadis (@anastasis_king), @mramaechina and @robosecurity, Windows list by @fsocietysector.*
 
 Made by Encryption Enchanter — Petcu Radu Valentin

@@ -42,6 +42,14 @@
 
 **How to use this list:** read 1 cyber story each day and ask — what happened? who was affected? how could it be prevented?
 
+## 📧 5 free tools to investigate suspicious emails
+
+1. **MXToolbox** — check the sender's domain: MX records, SPF/DKIM/DMARC, blacklists
+2. **VirusTotal** — scan attachments, files and URLs against many antivirus engines
+3. **urlscan.io** — see what a link loads and where it connects, without opening it yourself
+4. **CyberChef** — decode Base64 and other encodings hidden in headers or payloads
+5. **RDAP / Whois** — who owns the domain and how long it has been registered (a domain created yesterday is a red flag)
+
 ---
 
 *Compiled from study material collected by Radu; news list by TechScopeN.*

@@ -74,6 +74,18 @@ Microsoft uses **WOW64** (Windows 32-bit on Windows 64-bit) to support 32-bit ap
 
 > 💡 **Best practice:** CMD for simple, quick tasks; PowerShell when you need more control, automation, or to manage multiple systems. Learn both — PowerShell is the future.
 
+## 📶 Your laptop remembers every Wi-Fi password
+
+Windows stores every network you ever joined — and the password is readable in plain text by anyone using your logged-in account.
+
+- `netsh wlan show profiles` — list every saved Wi-Fi network
+- `netsh wlan show profile name="NetworkName" key=clear` — show that network's password ("Key Content"); may need Run as administrator
+- `netsh wlan delete profile name="NetworkName"` — forget an old network for good
+
+**Why it matters:** anyone with 10 seconds on your unlocked laptop gets your home and office Wi-Fi passwords.
+
+**Fix:** lock it every time you walk away — **Win + L** — and delete old networks you no longer use. On a Mac, saved passwords live in **Keychain Access** → search the network → Show password (needs your login).
+
 ## Sysinternals — 5 free Microsoft tools every defender should know
 
 | Tool | What it answers |
