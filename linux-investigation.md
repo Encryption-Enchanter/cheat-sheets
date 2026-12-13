@@ -59,6 +59,21 @@
 
 **Kernel tuning:** `/proc/sys/net/ipv4/conf/eth0/` — IPv4 settings of an interface (writable; this is where `sysctl` values live).
 
+## 🛡️ Cybersecurity toolkit
+
+| Command | What it does |
+| :--- | :--- |
+| `lynis audit system` | Audit system security |
+| `clamscan -r .` | Scan files for malware (ClamAV) |
+| `sha256sum file` | Calculate file hash |
+| `ss -tuln` | List listening ports |
+| `sudo ufw status` | Check firewall rules |
+| `last` | Review login history |
+| `sudo chage -l user` | Check password expiry |
+| `getfacl file` | View file permissions (ACLs) |
+| `sudo lsof -i` | Find network processes |
+| `journalctl -p err` | Review system errors |
+
 *Compiled from study material collected by Radu; original series by @DyogoCodes, /proc chart by Dan Nanni (study-notes.org).*
 
 Made by Encryption Enchanter — Petcu Radu Valentin
