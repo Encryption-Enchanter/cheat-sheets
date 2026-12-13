@@ -21,18 +21,53 @@ Basic to advanced: what Linux is, directory structure, essential commands, users
 
 ## Directory structure — know where everything lives
 
+The Linux file system looks confusing until you understand why each directory exists. Everything starts with a single forward slash, called the **root directory**. Unlike Windows, which has a root per drive (`C:\`, `D:\`), Linux organises everything into **one directory tree** — extra drives join the tree at mount points.
+
 | Folder | Purpose |
 | :--- | :--- |
 | `/` | Root of the file system |
-| `/home` | User folders |
-| `/bin` | Essential command binaries |
-| `/etc` | System configuration files |
-| `/var` | Variable files, especially logs |
-| `/tmp` | Temporary files |
-| `/usr` | User programs and libraries |
+| `/etc` | System-wide configuration files |
+| `/var` | Variable data: logs, caches, application data |
+| `/home` | One folder per regular user |
 | `/root` | Home directory of the root user |
-| `/dev` | Device files |
-| `/proc` | System and process information |
+| `/usr` | Installed software: programs, libraries, shared resources |
+| `/opt` | Add-on / third-party software |
+| `/dev` | Device files (hardware as special files) |
+| `/proc` | Virtual: running processes and kernel info |
+| `/sys` | Virtual: devices, drivers, kernel objects |
+| `/run` | Temporary runtime data, in RAM |
+| `/tmp` | Temporary scratch space |
+| `/boot` | Startup files: kernel and initial RAM filesystem |
+| `/mnt` | Manual mount points for extra disks |
+| `/media` | Mount points for removable storage (USB sticks) |
+| `/bin`, `/sbin`, `/lib` | Essential binaries/libraries — on modern distros, symlinks into `/usr` |
+
+### Directory by directory
+
+- **`/etc` — configuration.** System-wide config for the whole machine: `hosts`, `fstab`, `hostname`, SSH settings (`ssh/sshd_config`), network config (`netplan/`), web server config (`nginx/nginx.conf`). If a service is misconfigured, there's a good chance you'll be looking here. One bad line can stop the SSH service — service acting up? Check `/etc`.
+- **`/var` — data that changes over time.** `log/` (syslog, auth.log, journal/), `cache/` (apt, man), `lib/` application data (dpkg, apt, systemd). Disk filling up or investigating an error? `/var/log` is a great place to check: `syslog` is the general system log, `auth.log` covers logins and sudo.
+- **`/home` — users.** One folder per regular user, where they keep personal files, scripts, downloads and hidden configuration files (names starting with a dot, shown by `ls -a`). `~` is shorthand for your home: `~ = /home/alice`.
+- **`/root` — root's home.** Note: `/root` ≠ `/`. `/` is the root directory; `/root` is the root user's home, separate from `/home`.
+- **`/usr` — installed software.** `bin/` executable programs (ls, grep, python3), `lib/` libraries, `share/` shared resources (doc, man, zoneinfo). Installing a package spreads it out: program in `/usr/sbin/nginx`, settings in `/etc/nginx/`, logs in `/var/log/nginx/`. On many modern distributions (merged on Ubuntu since 19.04), `/bin`, `/sbin` and `/lib` are symbolic links to locations inside `/usr`.
+- **`/opt` — add-on software.** Third-party applications, commonly with all their files in one folder (e.g. `/opt/acme-app/` with its own `bin/`, `lib/`, `share/`).
+- **`/dev` — devices.** Linux represents devices through special files: storage drives (`/dev/sda`, block special), terminals (`/dev/tty`, character special), and virtual devices like `/dev/null`, which discards all input — nothing comes back (`echo hi > /dev/null`).
+- **`/proc` — virtual, made live by the kernel.** Not stored on disk. Exposes running processes (one folder per process: `1/` systemd, `2/` kthreadd) and kernel info (`cpuinfo`, `meminfo`, `uptime`, `version`). Files show 0 bytes on disk — the kernel writes them as you read. Try `head -2 /proc/cpuinfo` and `head -3 /proc/meminfo`.
+- **`/sys` — virtual.** A live view, not stored files: `devices/` (every device the kernel found), `bus/` drivers (`bus/pci/drivers/`), `kernel/` other kernel objects. For example, `ls /sys/class/net` shows your network interfaces (`enp0s25` Ethernet, `lo` loopback).
+- **`/run` — runtime, in RAM (tmpfs).** Temporary runtime information: process ID files (`crond.pid` holds a service's PID) and service sockets (`dbus/system_bus_socket`). Normally cleared at reboot — empty until services recreate it.
+- **`/tmp` — scratch space.** Temporary files; any user or program can write here (`mktemp` creates one). Don't store anything important here: emptied at every boot, and files unused for 30 days may be removed automatically.
+- **`/boot` — startup files.** Needed during system startup: `vmlinuz` (the Linux kernel), `initrd.img` (initial RAM filesystem), `grub/`, `efi/`. Boot order: power on → firmware → GRUB bootloader → Linux kernel → system running.
+- **`/mnt` and `/media` — mount points.** Where a device joins the tree: `/mnt` for manual mounts (extra disks), `/media/<user>/` for removable storage like USB sticks.
+
+### When something breaks, look in
+
+| Problem | Look in |
+| :--- | :--- |
+| Configuration | `/etc` |
+| Logs / application errors | `/var/log` |
+| Process information | `/proc` |
+| Hardware / device information | `/dev` and `/sys` |
+
+> 💡 The important thing isn't memorising every directory — it's knowing where to look when something goes wrong. Stop memorising, start understanding.
 
 ## Essential Linux commands
 
@@ -196,6 +231,6 @@ Master the modal editor. Vim is a lightweight, powerful, scriptable text editor 
 
 ---
 
-*Compiled from study material collected by Radu; original series by DataWarlord Official (@datawarlord_official).*
+*Compiled from study material collected by Radu; original series by DataWarlord Official (@datawarlord_official), filesystem deep-dive by SecureByDefault (@securebydefault.io).*
 
 Made by Encryption Enchanter — Petcu Radu Valentin
