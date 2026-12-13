@@ -108,8 +108,26 @@ Photos can carry hidden metadata (EXIF): camera model, timestamps, and sometimes
 - `exiftool -DateTimeOriginal image.jpg` — original creation date/time
 - `exiftool -a -u -g1 image.jpg` — all metadata including hidden, detailed view
 
+## 👤 5 ways to find social accounts (OSINT)
+
+1. **Start with a username** — search the exact handle first
+2. **Sherlock / WhatsMyName** — checks hundreds of sites at once
+3. **Reverse image search** — profile photos get reused
+4. **Breach check sites** — linked emails show old accounts
+5. **Cross-check bios & links** — shared links connect profiles
+
+> OSINT on public info only. Never impersonate.
+
+## 🔎 5 cybersecurity search engines
+
+1. **Shodan** — exposed webcams, servers and IoT devices, by product name or port
+2. **Censys** — all hosts, websites and certificates of an organisation; map your attack surface
+3. **GreyNoise** — separate harmless internet noise (crawlers) from actual targeted attacks
+4. **Hunter.io** — professional email addresses associated with a company domain
+5. **ZoomEye** — devices, websites and services by the components and technologies they use
+
 ---
 
-*Compiled from study material collected by Radu; original lists by @korvexia, Prince Coder (@mohsin.coder) and @anastasis_king.*
+*Compiled from study material collected by Radu; original lists by @korvexia, Prince Coder (@mohsin.coder), @anastasis_king, @redforged and @your_tech_guyz.*
 
 Made by Encryption Enchanter — Petcu Radu Valentin
