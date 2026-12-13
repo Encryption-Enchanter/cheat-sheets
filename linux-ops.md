@@ -190,8 +190,35 @@ Four commands show where a request stops. Check in order — the first step that
 
 > 💡 Trace every request step by step.
 
+## Troubleshooting quick reference — 15 commands
+
+**System & process diagnostics:** `top`, `htop`, `ps aux`, `df -h`, `free -h`
+
+**System services & logs:**
+
+- `systemctl status ssh` — Manage and check service status (SSH, Nginx...)
+- `journalctl -xe` — System logs with detailed errors
+- `journalctl -u <service>` — Logs for a specific service
+- `dmesg | less` — Kernel messages (hardware, drivers, errors)
+- `ss -tuln` — Open network ports and listening services
+- `netstat -tulnp` — Network connections, ports and related processes
+
+**Files, analysis & connectivity:**
+
+- `grep -i "error" /var/log/*` — Search for errors in files and logs
+- `find / -name "file.txt"` — Find files by name, size or type
+- `tail -f /var/log/syslog` — Follow live logs in real time
+- `ping -c 4 8.8.8.8` — Test network connectivity
+
+**Network troubleshooting order (Windows or Linux):**
+
+1. `ipconfig /all` (Windows) — IP address, subnet mask, default gateway, DNS servers; start here if one device loses connectivity
+2. `ping` — Does the device respond, and how fast? Ping your default gateway first for local connectivity; a timeout can also mean ping traffic is blocked
+3. `tracert` / `traceroute` — The hops traffic takes toward a destination; use when you suspect a problem along the route; `*` means that hop didn't reply in time
+4. `nslookup` — Does DNS resolve a hostname to an IP? Use when you can reach a server by IP but its name won't resolve
+
 ---
 
-*Compiled from study material collected by Radu; original series by DataWarlord Official (@datawarlord_official), permissions deep-dive by Haruna Adoga (@haruna_adoga).*
+*Compiled from study material collected by Radu; original series by DataWarlord Official (@datawarlord_official), permissions deep-dive by Haruna Adoga (@haruna_adoga), troubleshooting by @DyogoCodes, network tools by @comptia.tutor.*
 
 Made by Encryption Enchanter — Petcu Radu Valentin

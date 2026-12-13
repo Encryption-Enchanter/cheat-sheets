@@ -178,6 +178,51 @@ Essential Kali tools organised by category, with the command that starts each on
 - `nethogs eth0` — Show bandwidth per process
 - `host example.com` — Quick DNS information lookup
 
+## 📊 Monitoring & forensics (incident response)
+
+- `top` / `htop` — Real-time process and resource monitor
+- `ps aux | grep <process>` — Find a specific running process
+- `kill -9 <PID>` — Forcefully terminate a process
+- `journalctl -xe` — Detailed system logs (systemd)
+- `dmesg -T` — Kernel messages with timestamps
+- `logwatch` — Summarised system log report
+- `inotifywait -m /path` — Monitor file changes in real time
+- `sha256sum file.iso` — SHA-256 hash of a file
+- `rkhunter --check` — Scan for rootkits and system anomalies
+- `sleuthkit (tsk_recover)` — Recover deleted files from a disk image
+
+## 🎯 Subdomain hunting (passive recon)
+
+- `subfinder -d example.com -all -silent` — Deep passive recon (`-dL roots.txt` batch, `-recursive` nested)
+- `amass enum -passive -d example.com` — Discover OSINT assets
+- `gau --subs example.com | unfurl -u domains` — Extract archived hosts
+- `waybackurls example.com | unfurl -u domains` — Mine historical hosts
+- `dnsx -l subs.txt -a -resp -silent` — Resolve IPv4 addresses (`-cname` aliases)
+- `httpx -l subs.txt -sc -title -silent` — Find responsive websites (`-td -cdn` technologies)
+- `grep -Ei '(api|admin|auth)' subs.txt` — Find interesting hosts
+- `grep -Ei '(^|[.])(dev|stage)[.]' subs.txt` — Locate dev environments
+- `comm -13 <(sort old.txt) <(sort subs.txt)` — Detect newly found hosts
+- `subfinder -d example.com -silent | anew subs.txt` — Track new assets
+
+## 🗄️ URL archive mining
+
+- `gau --subs example.com > urls.txt` — Collect archived URLs (`--providers wayback`, `--blacklist png,jpg,css`, `--from 202401 --to 202611` date range)
+- `waybackurls example.com > wb.txt` — Extract Wayback URLs
+- `cat urls.txt | uro > clean.txt` — Remove URL noise & duplicates
+- `cat urls.txt | unfurl -u domains` — Unique domains (`paths`, `keys`, `keypairs`)
+- `grep -Ei '\.(js|json)(\?|$)' urls.txt` — Find JS and JSON files
+- `grep -E '\?.+=' urls.txt | sort -u` — Find parameterised URLs
+- `grep -Ei '(api|graphql|swagger)' urls.txt` — Discover API references
+- `cat urls.txt | httpx -silent -mc 200` — Check responsive URLs
+- `cat urls.txt | anew master.txt` — Save newly found URLs
+
+## 🖥️ HTTP fingerprinting (httpx)
+
+- `httpx -l hosts.txt -sc -title -silent` — Titles and status codes
+- `-td -server` — Detect web technologies; `-ip -asn` IPs and ASN; `-cdn` CDN providers; `-location` redirect targets
+- `-mc 200,401,403` — Filter status codes; `-path /robots.txt` / `-path /sitemap.xml` — find those files
+- `-http2` — HTTP/2 support; `-rt` response times; `-favicon` favicon hashes; `-hash simhash` content fingerprint; `-jarm` TLS (JARM) fingerprint; `-ss` screenshots; `-json -o http.jsonl` structured export
+
 ---
 
 *Compiled from study material collected by Radu; original series by Anastasis Vasileiadis (@anastasis_king) and @mramaechina, Windows list by @fsocietysector.*
