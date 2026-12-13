@@ -60,6 +60,20 @@ On 64-bit Windows 11:
 
 Microsoft uses **WOW64** (Windows 32-bit on Windows 64-bit) to support 32-bit applications on 64-bit Windows. The folder names stayed for backward compatibility, so they look swapped.
 
+## CMD vs PowerShell
+
+| | Command Prompt (CMD) | Windows PowerShell |
+| :--- | :--- | :--- |
+| **Main purpose** | Basic command-line commands and simple system tasks | Commands plus powerful scripting for automation and system administration |
+| **Commands** | Traditional text-based commands (`dir`, `copy`, `ipconfig`) | Cmdlets (`Get-Process`, `Get-Service`); can also run most CMD commands |
+| **Scripting** | Limited (batch files, `.bat`) | Powerful scripting language (`.ps1` scripts, advanced automation) |
+| **Output** | Plain text | Rich, structured objects that can be filtered and piped |
+| **Best for** | Basic troubleshooting, quick one-off commands | System administration, automation, managing multiple systems, complex data |
+| **Common users** | General users, help desk | IT administrators, system engineers, advanced users |
+| **Examples** | `dir`, `ipconfig`, `ping`, `copy`, `net user` | `Get-Process`, `Get-Service`, `Get-ADUser`, `Get-NetIPConfiguration`, `Restart-Computer` |
+
+> 💡 **Best practice:** CMD for simple, quick tasks; PowerShell when you need more control, automation, or to manage multiple systems. Learn both — PowerShell is the future.
+
 ## Sysinternals — 5 free Microsoft tools every defender should know
 
 | Tool | What it answers |

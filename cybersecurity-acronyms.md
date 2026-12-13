@@ -151,8 +151,33 @@
 | **NTLM** | NT LAN Manager |
 | **TPM** | Trusted Platform Module |
 
+## 11. Networking essentials — 20 abbreviations every IT professional should know
+
+| Abbreviation | Full name | What it does |
+| :--- | :--- | :--- |
+| **DHCP** | Dynamic Host Configuration Protocol | Automatically assigns IP settings to devices |
+| **DNS** | Domain Name System | Translates domain names into IP addresses |
+| **IP** | Internet Protocol | Addressing and routing for devices on a network |
+| **TCP** | Transmission Control Protocol | Reliable, connection-oriented delivery of data |
+| **UDP** | User Datagram Protocol | Fast, connectionless delivery of data |
+| **HTTP** | HyperText Transfer Protocol | Transfers web page data |
+| **HTTPS** | HyperText Transfer Protocol Secure | Secure encrypted web communication |
+| **FTP** | File Transfer Protocol | Transfers files between systems |
+| **SSH** | Secure Shell | Secure remote command-line access |
+| **VPN** | Virtual Private Network | Secure encrypted tunnel over the internet |
+| **LAN** | Local Area Network | Connects devices in a small local area |
+| **WAN** | Wide Area Network | Connects networks over large geographic areas |
+| **WLAN** | Wireless Local Area Network | Wireless version of a local network |
+| **VLAN** | Virtual Local Area Network | Logically separates network segments |
+| **NAT** | Network Address Translation | Translates private and public IP addresses |
+| **MAC** | Media Access Control | Hardware address identifying a network device |
+| **ARP** | Address Resolution Protocol | Maps IP addresses to MAC addresses |
+| **ICMP** | Internet Control Message Protocol | Diagnostics and error reporting (ping) |
+| **SNMP** | Simple Network Management Protocol | Monitors and manages network devices |
+| **CIDR** | Classless Inter-Domain Routing | Efficiently defines IP address ranges |
+
 ---
 
-*Compiled from study material collected by Radu; original list by @cyber.dojo.app (Cyber Dojo).*
+*Compiled from study material collected by Radu; original lists by @cyber.dojo.app (Cyber Dojo) and DeanCyber.tech.*
 
 Made by Encryption Enchanter — Petcu Radu Valentin

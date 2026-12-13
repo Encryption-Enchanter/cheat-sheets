@@ -81,8 +81,105 @@ Essential Kali tools organised by category, with the command that starts each on
 - **Unicornscan** — `unicornscan -mT target.com` — asynchronous port scanning
 - **Arachni** — `arachni target.com` — web application security scanner
 
+## 🦠 Malware analysis tools
+
+- **Ghidra** — `ghidra` — NSA's free reverse-engineering suite
+- **Radare2** — `r2 <file>` — command-line reverse engineering framework
+- **Cutter** — `cutter <file>` — graphical front-end for radare2/rizin
+- **Binary Ninja** — `binaryninja <file>` — commercial reverse-engineering platform
+- **FLOSS** — `floss <file>` — extract obfuscated strings from malware
+- **YARA** — `yara <rules.yar> <file>` — pattern matching to identify malware families
+- **Volatility 3** — `volatility3 -f <mem.dmp> windows.info` — memory forensics
+- **Strings** — `strings -a <file> | less` — readable text inside a binary
+- **Binwalk** — `binwalk -e <file>` — extract embedded files
+- **UPX** — `upx -d <file>` — unpack a UPX-packed executable
+
+## 🕵️ OSINT tools
+
+- **Sherlock** — `sherlock <username>` — find a username across social networks
+- **Holehe** — `holehe <email>` — check which sites an email is registered on
+- **Maltego** — `maltego` — graphical link analysis for investigations
+- **SpiderFoot** — `sf.py -l <domain> -t all` — automated OSINT collection
+- **FOCA** — `foca` — extract metadata from documents
+- **RTK (Recon Toolkit)** — `rtk -d <domain> -o results/` — automated reconnaissance
+
+## 🧬 API & parameter hunting
+
+- `katana -u https://example.com -f qurl` — Extract URLs with parameters
+- `cat urls.txt | gf xss` — Filter potential XSS vectors (also `gf sqli`, `gf ssrf`)
+- `cat urls.txt | qsreplace TEST > mut.txt` — Replace all parameter values
+- `cat urls.txt | unfurl -u keypairs` — Extract parameter key-value pairs
+- `curl -si https://example.com/api/health` — Inspect API response & headers
+- `curl -s https://example.com/openapi.json -o api.json` — Download OpenAPI specification
+- `jq -r '.info.title,.info.version' api.json` — Get API name and version
+- `jq -r '.paths | keys[]' api.json` — List all available API routes
+- `jq -r '.servers[]?.url' api.json` — Extract API base URLs
+- `jq -r '.components.schemas | keys[]' api.json` — Discover API data models
+- `jq -r '.paths[].get.operationId // empty' api.json` — List GET operation IDs
+- `yq '.paths | keys' openapi.yaml` — Extract API paths from YAML
+- `curl -si -X OPTIONS https://example.com/api/` — Check allowed HTTP methods
+
+## 🟨 JavaScript intelligence
+
+- `katana -u https://example.com -jc -d 2` — Crawl and collect JS files (`-jsl` deep parsing, `-em js` enumerate assets, `-xhr -j` capture XHR/API requests)
+- `gau example.com | grep -E '\.js($|\?)'` — Find JS files from archives
+- `curl -s https://example.com/app.js -o app.js` — Download JS for analysis
+- `rg -o 'https?://[^"\s]+' app.js | sort -u` — Extract absolute URLs
+- `rg -o '/api/[A-Za-z0-9_/?=&.-]+' app.js` — Find possible API routes
+- `rg -n 'fetch\(|axios\.|XMLHttpRequest' .` — Locate HTTP request logic
+- `rg -n 'baseURL|apiUrl|endpoint' .` — Find API configuration
+- `rg -n 'sourceMappingURL' .` / `find . -name '*.map'` — Detect source maps
+- `rg -n 'Bearer |Authorization|apiKey' .` — Find auth tokens and API keys
+- `rg -n 'wss?://[^"\s]+' .` — Discover WebSocket endpoints
+
+## 🎯 Smart web fuzzing (ffuf)
+
+- `ffuf -w dirs.txt -u https://example.com/FUZZ` — Discover hidden directories (swap wordlist for files, API endpoints, parameters `?FUZZ=1`, IDs `?id=FUZZ` for IDOR, vhosts with `-H 'Host: FUZZ'`)
+- `-mc 200,301,403` — Match specific status codes
+- `-ac` — Auto-filter false positives
+- `-fs 4242` / `-fw 50` — Filter by response size / word count
+- `-recursion` — Recursive content discovery
+- `-e .php,.txt,.bak` — Test specific file extensions
+- `-of csv -o hits.csv` — Export results to CSV
+- `feroxbuster -u https://example.com -w dirs.txt -d 2` — Fast & recursive web scan
+- `gobuster dir -u https://example.com -w dirs.txt -t 5` — Parallel directory discovery
+
+## 🔎 Advanced text mining
+
+- `rg -ni 'token|secret|password' src/` — Search for sensitive keywords
+- `rg -n 'TODO|FIXME|DEBUG' src/` — Find developer notes in code
+- `rg -o 'https?://[^"\s]+' logs/` — Extract URLs from log files
+- `rg -o '\b[0-9]{1,3}(\.[0-9]{1,3}){3}\b' .` — Find IPv4 addresses (regex)
+- `grep -RniE '(sql|syntax) error' logs/` — Detect error messages
+- `jq -r '.[] | .url // empty' endpoints.json` — Extract URLs from JSON data
+- `jq -r 'select(.status==403) | .url' scan.jsonl` — List forbidden (403) URLs
+- `jq -s 'group_by(.status) | map(length)' scan.jsonl` — Count results by status code
+- `awk -F/ '{print $3}' urls.txt | sort -u` — Extract unique hostnames
+- `awk -F'?' '{print $1}' urls.txt | sort -u` — Remove query parameters
+- `grep -Ei '\.(bak|old|zip)(\?|$)' urls.txt` — Find backup or archived files
+- `sort urls.txt | uniq -c | sort -nr | head` — Show most frequent URLs
+- `diff -u baseline.txt current.txt | head -80` — Compare changes
+
+## 🌐 DNS & port intelligence
+
+- `dig +short NS example.com` — Identify nameservers (also `MX` mail servers, `TXT`, `CAA` certificate policies)
+- `dig +trace example.com` — Trace DNS delegation
+- `dig -x 203.0.113.10 +short` — Reverse DNS lookup
+- `dig @1.1.1.1 example.com +short` — Query alternate resolver
+- `dnsx -l subs.txt -aaaa -resp` — Map IPv6 addresses (`-asn` ASNs, `-cdn` CDN detection)
+- `naabu -host example.com -tp 100 -rate 20` — Scan top 100 ports
+- `naabu -l subs.txt -p 80,443,8080 -rate 20` — Find web service ports
+- `nmap -sV -p 80,443 example.com` — Fingerprint services
+- `nmap --script ssl-cert -p 443 example.com` — Inspect TLS certificate
+
+## 📡 Network analysis (extra)
+
+- `iftop -i eth0` — Real-time bandwidth usage per host
+- `nethogs eth0` — Show bandwidth per process
+- `host example.com` — Quick DNS information lookup
+
 ---
 
-*Compiled from study material collected by Radu; original series by Anastasis Vasileiadis (@anastasis_king), Windows list by @fsocietysector.*
+*Compiled from study material collected by Radu; original series by Anastasis Vasileiadis (@anastasis_king) and @mramaechina, Windows list by @fsocietysector.*
 
 Made by Encryption Enchanter — Petcu Radu Valentin
