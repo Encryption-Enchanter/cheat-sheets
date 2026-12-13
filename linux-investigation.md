@@ -74,6 +74,20 @@
 | `sudo lsof -i` | Find network processes |
 | `journalctl -p err` | Review system errors |
 
-*Compiled from study material collected by Radu; original series by @DyogoCodes, /proc chart by Dan Nanni (study-notes.org).*
+## 📋 Log files that tell you everything
+
+**journalctl** — start here. `journalctl -p err` errors and above (priority levels: emerg, alert, crit, err, warning, notice, info, debug); add `--since today` for just today. `journalctl -xe` is the first command when a service fails to start: `-x` adds catalog explanations, `-e` jumps to the end. Filter by service and time: `journalctl -u sshd --since "1 hour ago"`. Previous boot: `journalctl -b -1` shows what happened before the reboot that "fixed" it.
+
+**/var/log/messages** — the catch-all log (kernel, services, network; RHEL-family, written by rsyslog from journald). `tail -f /var/log/messages` follow live; `grep NetworkManager /var/log/messages` search a service. On Debian/Ubuntu the equivalent is `/var/log/syslog`.
+
+**/var/log/secure** — authentication, sudo, PAM (RHEL-family; Debian/Ubuntu: `/var/log/auth.log`). `grep "Failed password" /var/log/secure` failed SSH attempts — if someone brute-forced your server, this file tells you. `grep "sudo:" /var/log/secure` successful sudo usage.
+
+**/var/log/audit/audit.log** — SELinux and security events. Don't read it raw: `ausearch -m avc -ts recent` for recent SELinux denials, pipe to `audit2why` to understand why and get the fix.
+
+**Kernel:** `dmesg -T | tail -30` — human-readable timestamps instead of seconds since boot.
+
+**Login history:** `last` who logged in successfully (reads `/var/log/wtmp`); `lastb` who failed (reads `/var/log/btmp`); `last reboot` reboot times. Both files are binary — don't `cat` them.
+
+*Compiled from study material collected by Radu; original series by @DyogoCodes, /proc chart by Dan Nanni (study-notes.org), log-files series by Haruna Adoga (@haruna_adoga).*
 
 Made by Encryption Enchanter — Petcu Radu Valentin
