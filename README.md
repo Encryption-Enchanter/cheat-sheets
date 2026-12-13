@@ -36,14 +36,15 @@ All the commands I use daily in cybersecurity, gathered in one place.
 21. [`blue-purple-team.md`](blue-purple-team.md) — blue team defenders and purple team collaboration tools
 22. [`nsa-tools.md`](nsa-tools.md) — NSA open-source tools: Ghidra, SELinux, GRASSMARLIN, NiFi, Accumulo, DCP, SIMP
 23. [`wireshark.md`](wireshark.md) — display & capture filters, TCP flags, DNS/HTTP hunting
+24. [`bluetooth-forensics.md`](bluetooth-forensics.md) — BLE advertising, GATT services, btmon + Wireshark
 
 ### 4. Offence — lab only, written permission only
-24. [`nmap.md`](nmap.md) — network scanning
-25. [`burp-suite.md`](burp-suite.md) — web testing: proxy, repeater, intruder, decoder
-26. [`osint-tools.md`](osint-tools.md) — reverse image, EXIF/metadata forensics (and how to protect your own photos)
-27. [`pentest-commands.md`](pentest-commands.md) — commands by phase: recon → web → network → system → exploitation
-28. [`kali-tools.md`](kali-tools.md) — Kali tools by category: info gathering, wireless, password auditing, forensics
-29. [`attack-techniques.md`](attack-techniques.md) — buffer overflow, MITM, process injection, DLL side-loading
+25. [`nmap.md`](nmap.md) — network scanning
+26. [`burp-suite.md`](burp-suite.md) — web testing: proxy, repeater, intruder, decoder
+27. [`osint-tools.md`](osint-tools.md) — reverse image, EXIF/metadata forensics (and how to protect your own photos)
+28. [`pentest-commands.md`](pentest-commands.md) — commands by phase: recon → web → network → system → exploitation
+29. [`kali-tools.md`](kali-tools.md) — Kali tools by category: info gathering, wireless, password auditing, forensics
+30. [`attack-techniques.md`](attack-techniques.md) — buffer overflow, MITM, process injection, DLL side-loading
 
 > ⚠️ Section 4 is for **your own lab or systems you have explicit written permission to test** — see the ethical-use disclaimer below.
 
