@@ -119,6 +119,15 @@
 
 ---
 
-*Compiled from study material collected by Radu; original cheat sheet by @cyber.dojo.app (Cyber Dojo).*
+## 🦈 Pro tips
+
+- **DNS errors:** `dns.flags.rcode != 0` — failed or suspicious lookups (NXDOMAIN, SERVFAIL)
+- **Find login attempts:** `http.request.method == "POST"`
+- **Statistics → Conversations** — overview of endpoints, protocols and data transferred
+- **Statistics → Protocol Hierarchy** — which protocols use the most bandwidth
+- **Save filtered captures** — after filtering, File → Export Specified Packets saves only what you filtered, for later analysis
+- Display filters only change what you **see**; they never modify the captured packets
+
+*Compiled from study material collected by Radu; original cheat sheets by @cyber.dojo.app (Cyber Dojo) and @cybertechdeveloper01 / Anastasis Vasileiadis (@anastasis_king).*
 
 Made by Encryption Enchanter — Petcu Radu Valentin
