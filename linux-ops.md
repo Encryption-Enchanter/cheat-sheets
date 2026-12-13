@@ -88,6 +88,41 @@ Two ways to write the same rule.
 
 > ⚠️ **Never use 777.** Any user can then change your file.
 
+**What rwx means — files vs directories** (the part most tutorials skip):
+
+| Bit | Value | On a file | On a directory |
+| :--- | :--- | :--- | :--- |
+| `r` | 4 | Read it | List what's inside |
+| `w` | 2 | Change it | Create and delete entries |
+| `x` | 1 | Run it | Enter it (`cd`) |
+
+**Each digit is a different group** — owner, group, others:
+
+- `755` = `rwx` owner, `r-x` group, `r-x` others
+- `644` = `rw-` owner, `r--` group, `r--` others
+
+New files often start at 644 and folders at 755 because of `umask 022`. Some distros use 002 for users.
+
+**Where you'll see them:**
+
+| Mode | Used for |
+| :--- | :--- |
+| `600` | SSH private keys, secrets |
+| `644` | Config and text files |
+| `700` | Private scripts, `~/.ssh` |
+| `755` | Programs, shared folders |
+| `777` | Avoid — everyone can write |
+
+**The hidden first digit — special bits:**
+
+| Value | Bit | Meaning |
+| :--- | :--- | :--- |
+| 4 | **SUID** | Runs as the file's owner. `passwd` is 4755 |
+| 2 | **SGID** | On a folder, new files inherit its group. 2770 for team folders |
+| 1 | **Sticky** | On a folder, you can only delete your own files |
+
+**Why `/tmp` is 1777:** `drwxrwxrwt` — everyone can create files, and the `t` (sticky bit) stops you deleting anyone else's. Check with `stat -c %a /tmp` (prints 1777) or `ls -ld /tmp` (look for the `t` at the end).
+
 ## 06 — See and stop processes
 
 Find a process, watch it, then end it safely.
@@ -157,6 +192,6 @@ Four commands show where a request stops. Check in order — the first step that
 
 ---
 
-*Compiled from study material collected by Radu; original series by DataWarlord Official (@datawarlord_official).*
+*Compiled from study material collected by Radu; original series by DataWarlord Official (@datawarlord_official), permissions deep-dive by Haruna Adoga (@haruna_adoga).*
 
 Made by Encryption Enchanter — Petcu Radu Valentin

@@ -17,6 +17,7 @@ All the commands I use daily in cybersecurity, gathered in one place.
 - 🛠️ [`linux-ops.md`](linux-ops.md) — Linux server ops: files, logs, permissions, processes, disk, RAM, requests
 - 🐧 [`linux-fundamentals.md`](linux-fundamentals.md) — Linux basics: directory structure, essential commands, permissions, CRUD, Vim, DevOps tools
 - 🤖 [`genai-project-structure.md`](genai-project-structure.md) — Generative AI / LLM project folder layout
+- 🪟 [`windows-commands.md`](windows-commands.md) — Windows diagnostics commands + System32 vs SysWOW64
 
 ## Why?
 
