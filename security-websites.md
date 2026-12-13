@@ -27,8 +27,23 @@
 
 > ⚠️ **Disclaimer — Ethical use only.** Use these resources for defence, learning and authorised testing only. Never investigate or scan systems you don't own without explicit permission.
 
+## 📰 Cybersecurity news websites every student should know
+
+| Site | What it's for |
+| :--- | :--- |
+| [The Hacker News](https://thehackernews.com) | Fast cyber news, vulnerabilities & exploits, breach and malware reports — quick daily awareness |
+| [BleepingComputer](https://www.bleepingcomputer.com) | Ransomware & malware coverage, security fixes, incident news in plain English — real-world incidents |
+| [The Record](https://therecord.media) | Cybercrime and national security, policy, espionage & investigations — big-picture cyber stories |
+| [SecurityWeek](https://www.securityweek.com) | Enterprise security news, vulnerabilities, industry analysis — business and enterprise insight |
+| [KrebsOnSecurity](https://krebsonsecurity.com) | Fraud and scam investigations, identity theft, deep-dive reporting — understanding attacker tactics |
+| [Dark Reading](https://www.darkreading.com) | Threat intelligence, security operations, defensive strategies — SOC and blue-team learning |
+| [Cybersecurity Dive](https://www.cybersecuritydive.com) | Regulation and compliance, business risk, industry updates — cyber + business context |
+| [CISA](https://www.cisa.gov) | Official alerts and advisories, known exploited vulnerabilities, practical guidance — trusted official updates |
+
+**How to use this list:** read 1 cyber story each day and ask — what happened? who was affected? how could it be prevented?
+
 ---
 
-*Compiled from study material collected by Radu.*
+*Compiled from study material collected by Radu; news list by TechScopeN.*
 
 Made by Encryption Enchanter — Petcu Radu Valentin
