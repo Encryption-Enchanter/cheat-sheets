@@ -1,36 +1,44 @@
-# 🔧 Git & GitHub Cheat Sheet - Encryption Enchanter
+# 🔧 Git & GitHub Cheat Sheet — Encryption Enchanter
 
-Comenzile pe care le folosesc sa-mi pun proiectele pe GitHub.
+The commands I use to put my projects on GitHub.
 
-## 🚀 Primul setup
-- git config --global user.name "Encryption-Enchanter" - Seteaza numele tau
-- git config --global user.email "emailul-tau@gmail.com" - Seteaza emailul
+## 🚀 First setup
 
-## 📁 Proiect nou
-- git init - Initializeaza un repo nou
-- git clone https://github.com/user/repo.git - Copiaza un repo existent
-- git status - Vezi ce fisiere s-au schimbat
+- `git config --global user.name "Encryption-Enchanter"` — Set your name
+- `git config --global user.email "your-email@gmail.com"` — Set your email
 
-## 💾 Salvare
-- git add . - Adauga toate fisierele
-- git commit -m "mesaj" - Salveaza cu un mesaj
-- git push - Trimite pe GitHub
-- git pull - Ia ultimele schimbari de pe GitHub
+## 📁 New project
 
-## 🌿 Branch-uri
-- git branch - Vezi branch-urile
-- git checkout -b nou - Creeaza branch nou
-- git checkout main - Intoarce-te pe main
+- `git init` — Initialise a new repo
+- `git clone https://github.com/user/repo.git` — Copy an existing repo
+- `git status` — See which files changed
 
-## 🆘 Cand gresesti
-- git log - Vezi istoricul de commit-uri
-- git diff - Vezi ce ai schimbat
-- git restore fisier - Anuleaza schimbarile la un fisier
+## 💾 Saving
 
-## 📌 Pe GitHub.com - fara terminal
-- New repository - Creeaza repo nou
-- Add file > Create new file - Creeaza fisier nou
-- Pin - Pune proiectul pe profil
-- Unpin - Scoate proiectul de pe profil
+- `git add .` — Add all files
+- `git commit -m "message"` — Save with a message
+- `git push` — Send to GitHub
+- `git pull` — Get the latest changes from GitHub
 
-Made by Encryption Enchanter - Petcu Radu Valentin
+## 🌿 Branches
+
+- `git branch` — See the branches
+- `git checkout -b new` — Create a new branch
+- `git checkout main` — Go back to main
+
+## 🆘 When you make a mistake
+
+- `git log` — See the commit history
+- `git diff` — See what you changed
+- `git restore file` — Undo changes to a file
+
+## 📌 On GitHub.com — no terminal
+
+- New repository — Create a new repo
+- Add file > Create new file — Create a new file
+- Pin — Pin the project on your profile
+- Unpin — Remove the project from your profile
+
+---
+
+Made by Encryption Enchanter — Petcu Radu Valentin

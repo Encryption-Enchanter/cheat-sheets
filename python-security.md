@@ -1,38 +1,49 @@
-# 🐍 Python Security Cheat Sheet - Encryption Enchanter
+# 🐍 Python Security Cheat Sheet — Encryption Enchanter
 
-Functiile pe care le folosesc in toate proiectele mele de securitate.
+The functions I use in all my security projects.
 
-## 🔐 Hash - SHA-256
-- import hashlib - Importa libraria de hash
-- hashlib.sha256("parola".encode()).hexdigest() - Hash SHA-256
-- hashlib.md5("text".encode()).hexdigest() - Hash MD5, NU folosi pentru parole!
+> ⚠️ **Disclaimer — Ethical use only.** Use these techniques only on your own systems or with explicit written permission, for learning and authorised security testing.
 
-## 🔒 Criptare simpla XOR
-- key = hashlib.sha256("parola".encode()).digest() - Genereaza cheie din parola
-- bytes([b ^ key[i % len(key)] for i, b in enumerate(data)]) - Cripteaza cu XOR
+## 🔐 Hashing — SHA-256
 
-## 🌐 Retea - Socket
-- import socket - Importa libraria de retea
-- s = socket.socket() - Creeaza un socket
-- s.connect_ex((host, port)) - Verifica daca un port e deschis
-- s.settimeout(0.5) - Nu astepta mai mult de 0.5 secunde
+- `import hashlib` — Import the hashing library
+- `hashlib.sha256("password".encode()).hexdigest()` — SHA-256 hash
+- `hashlib.md5("text".encode()).hexdigest()` — MD5 hash, do NOT use for passwords!
 
-## 🔍 Regex - Cautare in text
-- import re - Importa libraria de regex
-- re.findall(r"\\d+\\.\\d+\\.\\d+\\.\\d+", text) - Gaseste toate IP-urile
-- re.match(r"^\\d+", text) - Verifica daca incepe cu cifre
+## 🔒 Simple XOR encryption
 
-## 📄 Base64 - Codare
-- import base64 - Importa libraria
-- base64.b64encode(data) - Codifica in Base64
-- base64.b64decode(data) - Decodifica din Base64
+- `key = hashlib.sha256("password".encode()).digest()` — Generate a key from a password
+- `bytes([b ^ key[i % len(key)] for i, b in enumerate(data)])` — Encrypt with XOR
 
-## 📊 Counter - Numarare
-- from collections import Counter - Importa Counter
-- Counter(lista).most_common() - Vezi cele mai frecvente elemente
+## 🌐 Networking — Sockets
 
-## 📅 Data si ora
-- from datetime import datetime - Importa datetime
-- datetime.now() - Data si ora acum
+- `import socket` — Import the networking library
+- `s = socket.socket()` — Create a socket
+- `s.connect_ex((host, port))` — Check if a port is open
+- `s.settimeout(0.5)` — Don't wait more than 0.5 seconds
 
-Made by Encryption Enchanter - Petcu Radu Valentin
+## 🔍 Regex — Searching text
+
+- `import re` — Import the regex library
+- `re.findall(r"\d+\.\d+\.\d+\.\d+", text)` — Find all IP addresses
+- `re.match(r"^\d+", text)` — Check if it starts with digits
+
+## 📄 Base64 — Encoding
+
+- `import base64` — Import the library
+- `base64.b64encode(data)` — Encode to Base64
+- `base64.b64decode(data)` — Decode from Base64
+
+## 📊 Counter — Counting
+
+- `from collections import Counter` — Import Counter
+- `Counter(my_list).most_common()` — See the most frequent items
+
+## 📅 Date & time
+
+- `from datetime import datetime` — Import datetime
+- `datetime.now()` — Current date and time
+
+---
+
+Made by Encryption Enchanter — Petcu Radu Valentin

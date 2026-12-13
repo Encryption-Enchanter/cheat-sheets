@@ -1,32 +1,41 @@
-# 🗺️ Nmap Cheat Sheet - Encryption Enchanter
+# 🗺️ Nmap Cheat Sheet — Encryption Enchanter
 
-Cum scanezi o retea ca un profesionist.
+How to scan a network like a professional.
 
-## 🎯 Scanari de baza
-- nmap 192.168.1.1 - Scaneaza porturile comune
-- nmap 192.168.1.1-100 - Scaneaza 100 de IP-uri
-- nmap 192.168.1.0/24 - Scaneaza toata reteaua
-- nmap scanme.nmap.org - Scaneaza un domeniu
+> ⚠️ **Disclaimer — Ethical use only.** Use Nmap only on your own network or with explicit written permission. Scanning systems you don't own without authorisation is illegal. This cheat sheet is for learning and authorised security testing only. Nmap is a defence tool, not an attack tool.
 
-## 🔍 Scanari detaliate
-- nmap -sV 192.168.1.1 - Afla versiunea serviciilor
-- nmap -A 192.168.1.1 - Scanare agresiva, tot: OS, versiuni, scripturi
-- nmap -O 192.168.1.1 - Detecteaza sistemul de operare
-- nmap -Pn 192.168.1.1 - Sari peste ping, scaneaza direct
+## 🎯 Basic scans
 
-## ⚡ Scanari rapide / ascunse
-- nmap -F 192.168.1.1 - Scanare rapida, doar porturile comune
-- nmap -sS 192.168.1.1 - Scanare stealth SYN, mai greu de detectat
-- nmap -T4 192.168.1.1 - Mai rapid
-- nmap -p 80,443 192.168.1.1 - Scaneaza doar porturile 80 si 443
+- `nmap 192.168.1.1` — Scan the common ports
+- `nmap 192.168.1.1-100` — Scan 100 IP addresses
+- `nmap 192.168.1.0/24` — Scan the whole network
+- `nmap scanme.nmap.org` — Scan a domain (official test target)
 
-## 📄 Salvare rezultate
-- nmap -oN rezultat.txt 192.168.1.1 - Salveaza in fisier text
-- nmap -oX rezultat.xml 192.168.1.1 - Salveaza in XML
+## 🔍 Detailed scans
 
-## ⚠️ Reguli
-- Scaneaza DOAR reteaua ta sau cu permisiune!
-- Nmap e tool de aparare, nu de atac.
-- Nu scana IP-uri straine fara acord, e ilegal!
+- `nmap -sV 192.168.1.1` — Detect service versions
+- `nmap -A 192.168.1.1` — Aggressive scan: OS, versions, scripts
+- `nmap -O 192.168.1.1` — Detect the operating system
+- `nmap -Pn 192.168.1.1` — Skip ping, scan directly
 
-Made by Encryption Enchanter - Petcu Radu Valentin
+## ⚡ Fast / stealth scans
+
+- `nmap -F 192.168.1.1` — Fast scan, common ports only
+- `nmap -sS 192.168.1.1` — Stealth SYN scan, harder to detect
+- `nmap -T4 192.168.1.1` — Faster timing
+- `nmap -p 80,443 192.168.1.1` — Scan only ports 80 and 443
+
+## 📄 Saving results
+
+- `nmap -oN result.txt 192.168.1.1` — Save to a text file
+- `nmap -oX result.xml 192.168.1.1` — Save as XML
+
+## ⚠️ Rules
+
+- Scan **only** your own network, or with permission!
+- Nmap is a defence tool, not an attack tool.
+- Never scan other people's IPs without agreement — it's illegal!
+
+---
+
+Made by Encryption Enchanter — Petcu Radu Valentin

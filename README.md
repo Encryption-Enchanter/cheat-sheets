@@ -1,12 +1,32 @@
-# 📚 Cheat Sheets - Encryption Enchanter
+# 📚 Cheat Sheets — Encryption Enchanter
 
-Toate comenzile pe care le folosesc zilnic in Cybersecurity, adunate intr-un singur loc.
+*Hackers don't break in, they log in.*
 
-### Ce gasesti aici?
-- 🐧 `linux-commands.md` - Comenzi Linux + Retea + Update
-- 🗺️ `nmap.md` - Comenzi scanare retele
-- 🔧 `git-commands.md` - Comenzile de GitHub
-- 🐍 `python-security.md` - Funcții utile Python pentru securitate
+All the commands I use daily in cybersecurity, gathered in one place.
 
-### De ce?
-Pentru ca un IT-ist bun nu tine minte toate comenzile, stie unde sa le gaseasca rapid.
+## What's inside
+
+- 🐧 [`linux-commands.md`](linux-commands.md) — Linux commands, networking & updates
+- 🗺️ [`nmap.md`](nmap.md) — Network scanning commands
+- 🔧 [`git-commands.md`](git-commands.md) — Git & GitHub commands
+- 🐍 [`python-security.md`](python-security.md) — Useful Python functions for security
+
+## Why?
+
+Because a good IT professional doesn't memorise every command — they know where to find it fast.
+
+---
+
+## ⚠️ Disclaimer — Ethical Use Only
+
+This repository is for **education and authorised security testing only**.
+
+- Use these tools and techniques **only** on systems and networks you own, or where you have **explicit written permission** to test.
+- Never scan, probe, or access other people's systems without authorisation — that is illegal in most countries, including Romania and the EU.
+- The author is not responsible for any misuse of the information in this repository.
+
+**Learn. Practise in your own lab. Defend.**
+
+---
+
+Made by Encryption Enchanter — Petcu Radu Valentin, with Muse 🤖 co-founder of Gașca CUTZOO 🐺
