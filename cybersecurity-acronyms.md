@@ -205,6 +205,21 @@
 | **Port Forwarding** | Opens a port to a device |
 | **Guest Network** | Separate Wi-Fi for visitors |
 
+## 13. Network & infrastructure security terms
+
+| Term | What it means |
+| :--- | :--- |
+| **ARP** | Address Resolution Protocol — finds which device (MAC address) owns an IP address on a local network |
+| **ARP Spoofing** | Sending fake ARP replies so other devices' traffic flows through the attacker |
+| **NAT** | Network Address Translation — lets many devices share one public IP |
+| **VLAN** | Virtual LAN — splits one physical network into separate logical networks |
+| **SSH** | Secure Shell — encrypted way to log in and run commands on another machine |
+| **FTP** | File Transfer Protocol — moves files, but sends logins in plain text |
+| **DPI** | Deep Packet Inspection — checks what is inside packets, not just where they go |
+| **DMZ** | Demilitarised Zone — buffer network for public-facing servers, apart from the internal network |
+| **Proxy Server** | Sits between users and the internet and forwards requests for them |
+| **Network Segmentation** | Splitting a network into zones so one breach can't reach everything |
+
 ---
 
 *Compiled from study material collected by Radu; original lists by @cyber.dojo.app (Cyber Dojo), DeanCyber.tech and NextGen IT (@nextgen.it69).*

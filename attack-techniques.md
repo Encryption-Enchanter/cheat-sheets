@@ -30,6 +30,20 @@
 - Can bypass certain security detection mechanisms
 - Often abused to deploy malware and maintain persistence
 
+## 💉 SQL injection
+
+- Exploits vulnerable database queries through malicious input
+- Can expose, modify or delete sensitive database records
+- May bypass authentication mechanisms
+- Targets applications with improper input validation
+
+## 🐴 RAT — Remote Access Trojan
+
+- Provides unauthorised remote control of an infected device
+- May enable file theft, screen monitoring and keylogging
+- Often communicates with a Command & Control (C2) server
+- Can remain hidden on compromised systems
+
 ---
 
 *Compiled from study material collected by Radu; original series by @ghostbytie.*

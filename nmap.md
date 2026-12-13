@@ -63,6 +63,28 @@ How to scan a network like a professional.
 
 ## ⚠️ Rules
 
+## 📶 Who's on your Wi-Fi?
+
+Find all devices on your own network — ping scan, host discovery only, no port scan (fast & safe, great for home networks and troubleshooting):
+
+```bash
+sudo nmap -sn 192.168.1.0/24
+```
+
+- `sudo` — run with admin (root) privileges (needed on Linux/macOS)
+- `-sn` — ping scan: which hosts are up, nothing more
+- `192.168.1.0/24` — the network range to scan (use your own router's range)
+
+## 🎯 Target syntax
+
+| Goal | Syntax |
+| :--- | :--- |
+| Scan an IP | `nmap <target-ip>` |
+| Scan a host | `nmap www.example.com` |
+| Scan a range of IPs | `nmap <ip-address-range>` |
+| Scan a subnet | `nmap <ip-address>/24` |
+| Scan targets from a text file | `nmap -iL <list.txt>` |
+
 - Scan **only** your own network, or with permission!
 - Nmap is a defence tool, not an attack tool.
 - Never scan other people's IPs without agreement — it's illegal!
