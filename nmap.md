@@ -29,6 +29,37 @@ How to scan a network like a professional.
 
 - `nmap -oN result.txt 192.168.1.1` — Save to a text file
 - `nmap -oX result.xml 192.168.1.1` — Save as XML
+- `nmap -oA results TARGET` — Save all major formats
+
+## 🧰 Full command reference
+
+| Command | Description |
+| :--- | :--- |
+| `nmap TARGET` | Basic target scan |
+| `nmap -sS TARGET` | TCP SYN scan |
+| `nmap -sT TARGET` | TCP connect scan |
+| `nmap -sU TARGET` | UDP port scan |
+| `nmap -sV TARGET` | Service version detection |
+| `nmap -O TARGET` | Operating system detection |
+| `nmap -A TARGET` | Advanced detection scan |
+| `nmap -sn TARGET` | Host discovery only |
+| `nmap -Pn TARGET` | Skip host discovery |
+| `nmap -F TARGET` | Fast port scan |
+| `nmap -p 80,443 TARGET` | Scan specific ports |
+| `nmap -p- TARGET` | Scan all TCP ports |
+| `nmap --top-ports 100 TARGET` | Scan 100 common ports |
+| `nmap -sC TARGET` | Default NSE scripts |
+| `nmap --script safe TARGET` | Run safe NSE scripts |
+| `nmap --script-help default` | Display NSE script help |
+| `nmap -T4 TARGET` | Faster timing profile |
+| `nmap -6 TARGET` | IPv6 scanning |
+| `nmap -v TARGET` | Verbose output |
+| `nmap --open TARGET` | Show open or possibly open ports |
+| `nmap --reason TARGET` | Explain port states |
+| `nmap -n TARGET` | Disable DNS resolution |
+| `nmap -oN scan.txt TARGET` | Save normal output |
+| `nmap -oX scan.xml TARGET` | Save XML output |
+| `nmap -oA results TARGET` | Save all major formats |
 
 ## ⚠️ Rules
 

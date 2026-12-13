@@ -16,6 +16,7 @@ All the commands I use daily in cybersecurity, gathered in one place.
 - 🔌 [`mac-address.md`](mac-address.md) — MAC address explained: structure, IP vs MAC, OSI layer
 - 🛠️ [`linux-ops.md`](linux-ops.md) — Linux server ops: files, logs, permissions, processes, disk, RAM, requests
 - 🐧 [`linux-fundamentals.md`](linux-fundamentals.md) — Linux basics: directory structure, essential commands, permissions, CRUD, Vim, DevOps tools
+- 🤖 [`genai-project-structure.md`](genai-project-structure.md) — Generative AI / LLM project folder layout
 
 ## Why?
 
