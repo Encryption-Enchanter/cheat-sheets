@@ -19,7 +19,8 @@ All the commands I use daily in cybersecurity, gathered in one place.
 - 🤖 [`genai-project-structure.md`](genai-project-structure.md) — Generative AI / LLM project folder layout
 - 🪟 [`windows-commands.md`](windows-commands.md) — Windows diagnostics commands + System32 vs SysWOW64
 - 🕷️ [`burp-suite.md`](burp-suite.md) — Burp Suite beginner guide: proxy, repeater, intruder, decoder
-- 🕵️ [`osint-tools.md`](osint-tools.md) — OSINT tools: reverse image and face search
+- 🕵️ [`osint-tools.md`](osint-tools.md) — OSINT tools: reverse image, face search, EXIF/metadata forensics
+- ⚔️ [`pentest-commands.md`](pentest-commands.md) — Pentest commands by phase: recon, web, network, system, exploitation
 
 ## Why?
 
