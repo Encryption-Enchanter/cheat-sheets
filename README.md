@@ -15,31 +15,32 @@ All the commands I use daily in cybersecurity, gathered in one place.
 4. [`mac-address.md`](mac-address.md) — MAC vs IP, and where they sit in the OSI model
 5. [`osi-layers.md`](osi-layers.md) — the 7 OSI layers and their protocols (CCNA essential)
 6. [`crypto-concepts.md`](crypto-concepts.md) — cryptographic downgrade attacks and TLS hardening
-7. [`cybersecurity-acronyms.md`](cybersecurity-acronyms.md) — keep open while reading; look terms up as they appear
+7. [`network-ports.md`](network-ports.md) — 25 common ports every IT professional should know
+8. [`cybersecurity-acronyms.md`](cybersecurity-acronyms.md) — keep open while reading; look terms up as they appear
 
 ### 2. Daily tools — work like a professional
-8. [`git-commands.md`](git-commands.md) — version control for everything you build
-9. [`python-security.md`](python-security.md) — Python basics aimed at security tasks
-10. [`security-websites.md`](security-websites.md) — 20 free sites to bookmark
-11. [`genai-project-structure.md`](genai-project-structure.md) — how a GenAI/LLM project is laid out
-12. [`design-patterns.md`](design-patterns.md) — Strategy, Observer, Adapter, CQRS
-13. [`interview-tips.md`](interview-tips.md) — answer interview questions with definition + mechanism + use case
+9. [`git-commands.md`](git-commands.md) — version control for everything you build
+10. [`python-security.md`](python-security.md) — Python basics aimed at security tasks
+11. [`security-websites.md`](security-websites.md) — 20 free sites to bookmark
+12. [`genai-project-structure.md`](genai-project-structure.md) — how a GenAI/LLM project is laid out
+13. [`design-patterns.md`](design-patterns.md) — Strategy, Observer, Adapter, CQRS
+14. [`interview-tips.md`](interview-tips.md) — answer interview questions with definition + mechanism + use case
 
 ### 3. Defence — investigate and protect
-14. [`linux-investigation.md`](linux-investigation.md) — 15 commands to investigate suspicious activity
-15. [`linux-ops.md`](linux-ops.md) — files, logs, permissions, processes, disk, RAM, tracing a request
-16. [`cisco-troubleshooting.md`](cisco-troubleshooting.md) — trace a user to their port and VLAN in two commands
-17. [`blue-purple-team.md`](blue-purple-team.md) — blue team defenders and purple team collaboration tools
-18. [`nsa-tools.md`](nsa-tools.md) — NSA open-source tools: Ghidra, SELinux, GRASSMARLIN, NiFi, Accumulo, DCP, SIMP
-19. [`wireshark.md`](wireshark.md) — display & capture filters, TCP flags, DNS/HTTP hunting
+15. [`linux-investigation.md`](linux-investigation.md) — 15 commands to investigate suspicious activity
+16. [`linux-ops.md`](linux-ops.md) — files, logs, permissions, processes, disk, RAM, tracing a request
+17. [`cisco-troubleshooting.md`](cisco-troubleshooting.md) — trace a user to their port and VLAN in two commands
+18. [`blue-purple-team.md`](blue-purple-team.md) — blue team defenders and purple team collaboration tools
+19. [`nsa-tools.md`](nsa-tools.md) — NSA open-source tools: Ghidra, SELinux, GRASSMARLIN, NiFi, Accumulo, DCP, SIMP
+20. [`wireshark.md`](wireshark.md) — display & capture filters, TCP flags, DNS/HTTP hunting
 
 ### 4. Offence — lab only, written permission only
-20. [`nmap.md`](nmap.md) — network scanning
-21. [`burp-suite.md`](burp-suite.md) — web testing: proxy, repeater, intruder, decoder
-22. [`osint-tools.md`](osint-tools.md) — reverse image, EXIF/metadata forensics (and how to protect your own photos)
-23. [`pentest-commands.md`](pentest-commands.md) — commands by phase: recon → web → network → system → exploitation
-24. [`kali-tools.md`](kali-tools.md) — Kali tools by category: info gathering, wireless, password auditing, forensics
-25. [`attack-techniques.md`](attack-techniques.md) — buffer overflow, MITM, process injection, DLL side-loading
+21. [`nmap.md`](nmap.md) — network scanning
+22. [`burp-suite.md`](burp-suite.md) — web testing: proxy, repeater, intruder, decoder
+23. [`osint-tools.md`](osint-tools.md) — reverse image, EXIF/metadata forensics (and how to protect your own photos)
+24. [`pentest-commands.md`](pentest-commands.md) — commands by phase: recon → web → network → system → exploitation
+25. [`kali-tools.md`](kali-tools.md) — Kali tools by category: info gathering, wireless, password auditing, forensics
+26. [`attack-techniques.md`](attack-techniques.md) — buffer overflow, MITM, process injection, DLL side-loading
 
 > ⚠️ Section 4 is for **your own lab or systems you have explicit written permission to test** — see the ethical-use disclaimer below.
 
