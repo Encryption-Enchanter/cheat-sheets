@@ -219,6 +219,20 @@ Four commands show where a request stops. Check in order — the first step that
 
 ---
 
+## ⚡ Aliases — type less
+
+Linux aliases let you replace long commands with something much shorter:
+
+```bash
+alias update='sudo apt update && sudo apt upgrade -y'  # 38 keystrokes -> 6
+alias ll='ls -lah'          # detailed directory listing
+alias ports='ss -tulpn'     # check listening ports
+alias logs='journalctl -xe' # system logs
+alias                       # list all your aliases
+```
+
+⚠️ An alias created directly in the terminal disappears when you close the shell. Add your aliases to `~/.bashrc`, then reload it with `source ~/.bashrc` — now they'll be there every time you open the terminal. (bash reads `~/.bashrc`; zsh reads `~/.zshrc`.)
+
 ## 🌐 Network down? Don't panic
 
 | Step | Command | What it tells you |
