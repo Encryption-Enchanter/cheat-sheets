@@ -126,8 +126,22 @@ Photos can carry hidden metadata (EXIF): camera model, timestamps, and sometimes
 4. **Hunter.io** — professional email addresses associated with a company domain
 5. **ZoomEye** — devices, websites and services by the components and technologies they use
 
+## 📱 Phone number OSINT
+
+> ⚠️ Only investigate numbers you own or are authorised to check (e.g. identifying a scam caller). Never use these to track or harass anyone.
+
+**Reverse lookup** (who is calling): Truecaller, Sync.ME, Getcontact, Whitepages, NumLookup (freemium); Sky Dialer, USPhoneBook (free).
+
+**Carrier intelligence** (operator, line type, country): Twilio Lookup, FreeCarrierLookup, Veriphone, Numverify (freemium).
+
+**Reconnaissance** (open source): PhoneInfoga, Phunter, SpiderFoot (FOSS); Maltego (freemium).
+
+**Breach exposure** (was this number leaked?): Have I Been Zuckered, Trend Micro Data Leak Checker (free); Have I Been Pwned, LeakCheck (freemium).
+
+**Account discovery** (which accounts use this number): Ignorant, Bellingcat Telegram Phone Number Checker (FOSS).
+
 ---
 
-*Compiled from study material collected by Radu; original lists by @korvexia, Prince Coder (@mohsin.coder), @anastasis_king, @redforged and @your_tech_guyz.*
+*Compiled from study material collected by Radu; original lists by @korvexia, Prince Coder (@mohsin.coder), @anastasis_king, @redforged, @your_tech_guyz and Dan Nanni (study-notes.org).*
 
 Made by Encryption Enchanter — Petcu Radu Valentin
