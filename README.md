@@ -14,6 +14,7 @@ All the commands I use daily in cybersecurity, gathered in one place.
 - 🌐 [`security-websites.md`](security-websites.md) — 20 free security websites to bookmark
 - 🔎 [`linux-investigation.md`](linux-investigation.md) — 15 Linux commands to investigate suspicious activity
 - 🔌 [`mac-address.md`](mac-address.md) — MAC address explained: structure, IP vs MAC, OSI layer
+- 🛠️ [`linux-ops.md`](linux-ops.md) — Linux server ops: files, logs, permissions, processes, disk, RAM, requests
 
 ## Why?
 

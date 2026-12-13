@@ -1,0 +1,162 @@
+# 🐧 Linux Ops — Encryption Enchanter
+
+Everyday Linux server commands: navigation, files, logs, permissions, processes, disk, memory and requests.
+
+## 01 — Find any file fast
+
+Use `pwd`, `ls`, `cd` and `find` on any server.
+
+- `pwd` — Check location
+- `pwd -P` — Show the real path
+- `ls -lah` — List files, including hidden ones and sizes
+- `ls -ltr` — List by time, oldest first
+- `cd /var/log` — Change folder
+- `cd -` — Go to the last folder
+- `cd ~` — Go home
+- `find /var -size +1G` — Find big logs
+- `find . -mmin -10` — Find new files (changed in the last 10 minutes)
+- `find . -name '*.log'` — Find files by name
+
+> 💡 Navigation basics that speed up every server task.
+
+## 02 — Read every column of `ls -l`
+
+Each line holds seven facts about one file.
+
+- **First letter: file type** — `-` means file, `d` means folder, `l` means link
+- **Next 9 letters: permissions** — three sets of `rwx`: owner, group, then others
+- **Hard links** — the number after the permissions counts hard links
+- **Owner and group** — fix the wrong owner with `chown app:app file`
+- **Size in bytes** — add `-h` to read `12M` instead of `12582912`
+- **Last change time (mtime)** — `ls -lt` puts the newest changed file on top
+
+> 💡 Decode `ls -l` like a pro.
+
+## 03 — Four ways to read a file
+
+Pick the tool by the size of the file.
+
+- `cat -n app.conf` — **cat** prints the whole file, with line numbers. Best for small files
+- `less app.log`, then `/error` — **less** opens a big file one screen at a time; `/error` searches inside
+- `head -n 50 app.log` — **head** shows the first lines of a file
+- `tail -F app.log` — **tail -f** prints new log lines as they are written
+
+> 💡 Choose the right file-reading command every time.
+
+## 04 — Search logs with grep
+
+Find the lines you need, then count them.
+
+**Search a folder** — every file, with line numbers:
+
+- `grep -rn TODO src/`
+- `grep -rl redis .`
+
+**Filter the noise** — skip noise, see what came next:
+
+- `grep -i error a.log`
+- `grep -v DEBUG a.log`
+- `grep -A5 panic a.log`
+
+**Count lines** — know how big the problem is:
+
+- `grep -c 500 a.log`
+- `wc -l a.log`
+
+**Rank the top IPs** — most common values first:
+
+```bash
+cut -d' ' -f1 a.log | sort | uniq -c | sort -rn | head -5
+```
+
+> 💡 Search logs faster and spot issues sooner.
+
+## 05 — Set permissions with chmod
+
+Two ways to write the same rule.
+
+**Letters** — changes only the bit you name:
+
+- `chmod u+x run.sh` — `u+x` lets the owner run the file
+- `chmod g-w file` — `g-w` stops the group from writing
+
+**Numbers** — replaces all bits at the same time:
+
+- `r=4, w=2, x=1` — add them per group
+- `644` for files, `755` for scripts
+- `chmod 600 .env` — only the owner can read/write
+
+> ⚠️ **Never use 777.** Any user can then change your file.
+
+## 06 — See and stop processes
+
+Find a process, watch it, then end it safely.
+
+**List processes** — find PID, user and memory use:
+
+- `ps aux --sort=-%mem`
+- `ps -ef --forest`
+
+**Watch live load** — press `M` in top to sort by RAM:
+
+- `top -o %MEM`
+- `top -p 1234`
+- `top -b -n 1`
+
+**Find by name** — get the PID from a name:
+
+- `pgrep -a node`
+- `pgrep -u www-data`
+
+**Stop a process** — TERM lets it clean up first:
+
+- `kill 1234`
+- `kill -9 1234`
+- `pkill -f gunicorn`
+
+> 💡 Inspect processes safely before you kill them.
+
+## 07–08 — Disk & RAM quick checks
+
+Find what fills the disk and uses the RAM.
+
+**See free space** — full inodes also stop writes:
+
+- `df -h`
+- `df -hT`
+- `df -i`
+
+**Find big folders** — sort to see the biggest first:
+
+- `du -sh /var/log`
+- `du -hd1 /var`
+- `du -sh * | sort -h`
+
+**Check memory** — read *available*, not *free*:
+
+- `free -h`
+- `free -h -s 2`
+
+**Find held space** — deleted files can hold space:
+
+- `lsof +L1`
+- `lsof | grep deleted`
+
+> 💡 Free disk space before it becomes an outage. Watch both disk usage and deleted-file space during incidents.
+
+## 09 — Follow a request
+
+Four commands show where a request stops. Check in order — the first step that fails is the problem.
+
+1. `dig +short api.site.com` — Prints the IP. Empty means a DNS problem
+2. `ss -tlnp | grep 8080` — `127.0.0.1:8080` means only local calls work
+3. `curl -v api.site.com` — Shows the connect, headers and status code
+4. `curl -w '%{time_total}'` — Prints total time in seconds, like `0.042`
+
+> 💡 Trace every request step by step.
+
+---
+
+*Compiled from study material collected by Radu; original series by DataWarlord Official (@datawarlord_official).*
+
+Made by Encryption Enchanter — Petcu Radu Valentin
