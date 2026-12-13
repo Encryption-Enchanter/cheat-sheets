@@ -23,8 +23,20 @@
 
 > 💡 **Key takeaway:** Encryption isn't automatically secure just because it exists. The protocol version and cryptographic configuration matter just as much.
 
+## 🔤 5 encoding types every hacker should know — NOT encryption
+
+| Encoding | Example |
+| :--- | :--- |
+| **Base64** | `Hello` → `SGVsbG8=` |
+| **URL encoding** | space → `%20` |
+| **Hex** | `Hi` → `48 69` |
+| **Binary** | `A` → `01000001` |
+| **ROT13** | `Hello` → `Uryyb` |
+
+> Encoding hides nothing. Anyone can decode it.
+
 ---
 
-*Compiled from study material collected by Radu.*
+*Compiled from study material collected by Radu; encoding list by @redforged.*
 
 Made by Encryption Enchanter — Petcu Radu Valentin

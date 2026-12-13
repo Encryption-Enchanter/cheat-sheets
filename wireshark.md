@@ -2,6 +2,19 @@
 
 > ⚠️ **Disclaimer — Ethical use only.** Only capture traffic on networks you own or have permission to monitor. Use these filters for defence, learning and authorised testing only.
 
+## Basic filter syntax
+
+`field operator value` — for example: `ip.addr == 10.0.0.5 && tcp.port == 80`
+
+## Operators basics
+
+| Operator | Meaning |
+| :--- | :--- |
+| `==` (eq) | Equals |
+| `&&` (and) | Both must match |
+| `\|\|` (or) | Either can match |
+| `!` (not) | Hide whatever matches |
+
 ## Address filters (tell Wireshark what to show)
 
 | Filter | What it shows |
@@ -21,6 +34,23 @@
 | `udp` | Only UDP packets |
 | `dns` | Only DNS lookups and replies |
 | `http` | Only unencrypted web traffic |
+| `arp` | Who-has-this-IP requests and replies |
+| `icmp` | Pings and network error messages |
+| `tls` | Encrypted traffic, like HTTPS |
+| `dhcp` | Devices getting an IP address |
+| `ssh` | Remote login sessions |
+| `smb2` | Windows file sharing |
+
+## Port filters (show specific ports)
+
+| Filter | What it shows |
+| :--- | :--- |
+| `tcp.port == 443` | TCP port 443, either direction |
+| `tcp.dstport == 22` | Only traffic going to port 22 |
+| `udp.port == 53` | DNS over UDP |
+| `tcp.port in {80 443}` | Any port in a set |
+| `tcp.srcport == 80` | Only traffic coming from port 80 |
+| `!(tcp.port == 22)` | Hide SSH traffic |
 
 ## HTTP & web filters
 
@@ -68,6 +98,11 @@
 | `frame contains "password"` | Packets with that word inside |
 | `icmp.type == 8` | Ping requests |
 | `arp.opcode == 2` | ARP replies |
+| `tcp.port == 3389` | Remote Desktop (RDP) traffic |
+| `!(arp or dns or icmp)` | Hide background noise |
+| `ip.dst == 8.8.8.8` | Traffic to Google's DNS |
+| `udp.port == 67` | DHCP traffic |
+| `http \|\| dns` | Web or DNS traffic together |
 
 ## Short reference
 

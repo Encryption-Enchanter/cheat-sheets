@@ -176,8 +176,37 @@
 | **SNMP** | Simple Network Management Protocol | Monitors and manages network devices |
 | **CIDR** | Classless Inter-Domain Routing | Efficiently defines IP address ranges |
 
+## 12. Wi-Fi and router terms
+
+| Term | What it means |
+| :--- | :--- |
+| **Wi-Fi** | Wireless internet connection |
+| **Router** | Sends data between networks |
+| **Modem** | Connects home to the ISP |
+| **ISP** | Internet Service Provider |
+| **SSID** | Wi-Fi network name |
+| **WPA2** | Common Wi-Fi security |
+| **WPA3** | Newest Wi-Fi security |
+| **Bandwidth** | Maximum data capacity |
+| **Mbps** | Megabits per second |
+| **Ping** | Time to reach a server |
+| **Latency** | Delay in data travel |
+| **Packet Loss** | Data lost on the way |
+| **IP Address** | Device address on network |
+| **Gateway** | Exit point to the internet |
+| **DHCP** | Gives IP addresses automatically |
+| **DNS** | Turns names into IP addresses |
+| **MAC Address** | Unique hardware ID |
+| **2.4 GHz** | Longer range, slower speed |
+| **5 GHz** | Shorter range, faster speed |
+| **Access Point** | Extends Wi-Fi coverage |
+| **Repeater** | Boosts weak Wi-Fi signal |
+| **Firewall** | Blocks unwanted traffic |
+| **Port Forwarding** | Opens a port to a device |
+| **Guest Network** | Separate Wi-Fi for visitors |
+
 ---
 
-*Compiled from study material collected by Radu; original lists by @cyber.dojo.app (Cyber Dojo) and DeanCyber.tech.*
+*Compiled from study material collected by Radu; original lists by @cyber.dojo.app (Cyber Dojo), DeanCyber.tech and NextGen IT (@nextgen.it69).*
 
 Made by Encryption Enchanter — Petcu Radu Valentin
