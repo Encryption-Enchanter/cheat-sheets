@@ -32,6 +32,33 @@
 
 ---
 
-*Compiled from study material collected by Radu; original series by @DyogoCodes.*
+## 🐧 The /proc filesystem
+
+`/proc` is a virtual filesystem: the kernel exposes live system and process information as files you can simply `cat`.
+
+**System-wide:**
+
+| Path | What it shows |
+| :--- | :--- |
+| `/proc/cmdline` | Kernel parameters passed during boot |
+| `/proc/cpuinfo` | CPU details (model, cores, speed) |
+| `/proc/diskstats` | Disk I/O stats (read/write requests, bytes, time) |
+| `/proc/filesystems` | Supported filesystem types |
+| `/proc/interrupts` | Interrupt counts per CPU |
+| `/proc/loadavg` | Load averages over 1, 5 and 15 minutes |
+| `/proc/meminfo` | Memory usage (total, free, buffers) |
+| `/proc/mounts` | Mounted filesystems (type, mount point) |
+| `/proc/stat` | Overall system stats (CPU, interrupts, context switches) |
+| `/proc/swaps` | Active swap spaces (size, used) |
+| `/proc/uptime` | System uptime and idle time |
+| `/proc/version` | Kernel version and build information |
+
+**Network:** `/proc/net/dev` per-interface stats (RX/TX packets, bytes, errors) · `/proc/net/tcp` IPv4 TCP sockets (addresses, ports, states, queues) · `/proc/net/route` kernel IPv4 routing table · `/proc/net/sockstat` socket statistics (allocated, orphaned).
+
+**Per process** (`/proc/[PID]/`): `cmdline` command-line arguments · `io` I/O stats · `maps` memory layout (code, data, libraries) · `stat` process statistics (CPU time, memory, state) · `status` detailed status (state, memory, threads) · `fd/` open file descriptors · `net/` network namespace info.
+
+**Kernel tuning:** `/proc/sys/net/ipv4/conf/eth0/` — IPv4 settings of an interface (writable; this is where `sysctl` values live).
+
+*Compiled from study material collected by Radu; original series by @DyogoCodes, /proc chart by Dan Nanni (study-notes.org).*
 
 Made by Encryption Enchanter — Petcu Radu Valentin
