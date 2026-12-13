@@ -50,8 +50,28 @@ Photos can carry hidden metadata (EXIF): camera model, timestamps, and sometimes
 | [Berify](https://berify.com) | Reverse image search across many sources |
 | [Karma Decay](https://karmadecay.com) | Reverse image search for Reddit reposts |
 
+## 🔭 Reconnaissance tools (explore • scan • gather)
+
+| Tool | What it does |
+| :--- | :--- |
+| **Nmap** | Network discovery and port/service scanning |
+| **Masscan** | Internet-scale fast port scanning |
+| **Amass** | Subdomain enumeration and attack-surface mapping |
+| **Subfinder** | Passive subdomain discovery |
+| **httpx** | Probe hosts for live HTTP services |
+| **WhatWeb** | Identify web technologies |
+| **Shodan** | Search engine for internet-connected devices |
+| **theHarvester** | Emails, subdomains and hosts from public sources |
+| **Recon-ng** | Modular reconnaissance framework |
+| **OSINT Framework** | Directory of OSINT tools by category (osintframework.com) |
+| **Censys** | Internet-wide scan data for hosts and certificates |
+| **SecurityTrails** | Historical DNS and domain data |
+| **TinEye** | Reverse image search |
+| **Google Dorking** | Advanced search operators to find exposed information |
+| **Wayback Machine** | Archived versions of websites (web.archive.org) |
+
 ---
 
-*Compiled from study material collected by Radu; original list by @korvexia.*
+*Compiled from study material collected by Radu; original lists by @korvexia and Prince Coder (@mohsin.coder).*
 
 Made by Encryption Enchanter — Petcu Radu Valentin
