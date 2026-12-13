@@ -52,6 +52,31 @@ Red and blue working together: simulate attacks, check the detections fire, impr
 | **AttackIQ** | Breach & attack simulation (BAS) to test and improve defences |
 | **Tines** | Automation platform to build custom security workflows |
 
+## 🔴 Red Team — The Attackers
+
+| Tool | What it does |
+| :--- | :--- |
+| **Nmap** | Network discovery and service identification |
+| **BloodHound** | Active Directory security assessment |
+| **Metasploit** | Authorised penetration testing framework |
+| **Impacket** | Network protocol security testing toolkit |
+| **Burp Suite** | Web application security testing |
+| **Cobalt Strike** | Adversary simulation platform |
+| **OWASP ZAP** | Web application security scanner |
+| **Sliver** | Adversary emulation framework |
+| **Nuclei** | Template-based vulnerability scanning |
+| **Caldera** | Automated adversary emulation |
+| **Nikto** | Web server security assessment |
+| **Atomic Red Team** | Detection validation tests |
+| **Gobuster** | Content discovery for authorised assessments |
+| **Hashcat** | Password strength auditing |
+| **Amass** | External asset discovery |
+| **John the Ripper** | Password security auditing |
+| **theHarvester** | Public information gathering |
+| **Aircrack-ng** | Wireless security assessment |
+| **Maltego** | Link analysis and OSINT |
+| **Wireshark** | Network protocol analysis |
+
 > ⚠️ **Disclaimer — Ethical use only.** Adversary-emulation and C2 tools are for authorised testing in your own lab or with explicit written permission only.
 
 ---
