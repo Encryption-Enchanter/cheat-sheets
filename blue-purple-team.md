@@ -81,6 +81,16 @@ Red and blue working together: simulate attacks, check the detections fire, impr
 
 ---
 
-*Compiled from study material collected by Radu.*
+## 🔵 Blue Team toolkit by category — additions
+
+- **Network analysis:** pfSense (firewall/router), Arkime (large-scale packet capture & search)
+- **Incident management:** TheHive, GRR Rapid Response
+- **Threat intelligence:** MISP, MSTICPy (Microsoft threat-intel Python library)
+- **EDR:** Cortex XDR, Cynet 360, FortiEDR
+- **OS analysis:** HELK (hunting platform), Volatility (memory forensics), Wazuh, RegRipper (Windows registry forensics), OSSEC, osquery (endpoint visibility with SQL)
+- **Honeypots:** Kippo, Cowrie (SSH/Telnet honeypot), Dockpot, HonSSH
+- **SIEM:** OSSIM, Splunk, LogRhythm
+
+*Compiled from study material collected by Radu; toolkit chart by @whoiskay404.*
 
 Made by Encryption Enchanter — Petcu Radu Valentin
