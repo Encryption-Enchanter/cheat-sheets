@@ -4,23 +4,35 @@
 
 All the commands I use daily in cybersecurity, gathered in one place.
 
-## What's inside
+## 🧭 Start Here — Learning Path
 
-- 🐧 [`linux-commands.md`](linux-commands.md) — Linux commands, networking & updates
-- 🗺️ [`nmap.md`](nmap.md) — Network scanning commands
-- 🔧 [`git-commands.md`](git-commands.md) — Git & GitHub commands
-- 🐍 [`python-security.md`](python-security.md) — Useful Python functions for security
-- 🔤 [`cybersecurity-acronyms.md`](cybersecurity-acronyms.md) — 99 cybersecurity acronyms by category
-- 🌐 [`security-websites.md`](security-websites.md) — 20 free security websites to bookmark
-- 🔎 [`linux-investigation.md`](linux-investigation.md) — 15 Linux commands to investigate suspicious activity
-- 🔌 [`mac-address.md`](mac-address.md) — MAC address explained: structure, IP vs MAC, OSI layer
-- 🛠️ [`linux-ops.md`](linux-ops.md) — Linux server ops: files, logs, permissions, processes, disk, RAM, requests
-- 🐧 [`linux-fundamentals.md`](linux-fundamentals.md) — Linux basics: directory structure, essential commands, permissions, CRUD, Vim, DevOps tools
-- 🤖 [`genai-project-structure.md`](genai-project-structure.md) — Generative AI / LLM project folder layout
-- 🪟 [`windows-commands.md`](windows-commands.md) — Windows diagnostics commands + System32 vs SysWOW64
-- 🕷️ [`burp-suite.md`](burp-suite.md) — Burp Suite beginner guide: proxy, repeater, intruder, decoder
-- 🕵️ [`osint-tools.md`](osint-tools.md) — OSINT tools: reverse image, face search, EXIF/metadata forensics
-- ⚔️ [`pentest-commands.md`](pentest-commands.md) — Pentest commands by phase: recon, web, network, system, exploitation
+*New to cybersecurity? Don't read this repo in alphabetical order. Follow the path: foundations first, defence before offence, and practise everything in your own lab.*
+
+### 1. Foundations — understand the machine
+1. [`linux-fundamentals.md`](linux-fundamentals.md) — directories, essential commands, permissions, Vim
+2. [`linux-commands.md`](linux-commands.md) — everyday Linux, networking & updates
+3. [`windows-commands.md`](windows-commands.md) — Windows diagnostics, System32 vs SysWOW64, Sysinternals
+4. [`mac-address.md`](mac-address.md) — MAC vs IP, and where they sit in the OSI model
+5. [`cybersecurity-acronyms.md`](cybersecurity-acronyms.md) — keep open while reading; look terms up as they appear
+
+### 2. Daily tools — work like a professional
+6. [`git-commands.md`](git-commands.md) — version control for everything you build
+7. [`python-security.md`](python-security.md) — Python basics aimed at security tasks
+8. [`security-websites.md`](security-websites.md) — 20 free sites to bookmark
+9. [`genai-project-structure.md`](genai-project-structure.md) — how a GenAI/LLM project is laid out
+
+### 3. Defence — investigate and protect
+10. [`linux-investigation.md`](linux-investigation.md) — 15 commands to investigate suspicious activity
+11. [`linux-ops.md`](linux-ops.md) — files, logs, permissions, processes, disk, RAM, tracing a request
+12. [`cisco-troubleshooting.md`](cisco-troubleshooting.md) — trace a user to their port and VLAN in two commands
+
+### 4. Offence — lab only, written permission only
+13. [`nmap.md`](nmap.md) — network scanning
+14. [`burp-suite.md`](burp-suite.md) — web testing: proxy, repeater, intruder, decoder
+15. [`osint-tools.md`](osint-tools.md) — reverse image, EXIF/metadata forensics (and how to protect your own photos)
+16. [`pentest-commands.md`](pentest-commands.md) — commands by phase: recon → web → network → system → exploitation
+
+> ⚠️ Section 4 is for **your own lab or systems you have explicit written permission to test** — see the ethical-use disclaimer below.
 
 ## Why?
 

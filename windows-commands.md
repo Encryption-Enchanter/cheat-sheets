@@ -28,8 +28,20 @@ On 64-bit Windows 11:
 
 Microsoft uses **WOW64** (Windows 32-bit on Windows 64-bit) to support 32-bit applications on 64-bit Windows. The folder names stayed for backward compatibility, so they look swapped.
 
+## Sysinternals — 5 free Microsoft tools every defender should know
+
+| Tool | What it answers |
+| :--- | :--- |
+| **Process Explorer** | Task Manager on steroids: full process tree, handles, DLLs |
+| **Autoruns** | Everything that auto-starts on the machine |
+| **Process Monitor** | What is a program doing right now: live file, registry and network activity |
+| **TCPView** | Who talks to the internet: live connections and which process owns them |
+| **Sysmon** | The defender's logger: detailed process and connection logs for detection |
+
+All free from Microsoft Sysinternals (learn.microsoft.com/sysinternals).
+
 ---
 
-*Compiled from study material collected by Radu; original posts by @mramaechina and @3s.cop.laptops.an.*
+*Compiled from study material collected by Radu; original posts by @mramaechina, @3s.cop.laptops.an and @cyberwithjohann.*
 
 Made by Encryption Enchanter — Petcu Radu Valentin
