@@ -231,6 +231,30 @@ Master the modal editor. Vim is a lightweight, powerful, scriptable text editor 
 
 ---
 
-*Compiled from study material collected by Radu; original series by DataWarlord Official (@datawarlord_official), filesystem deep-dive by SecureByDefault (@securebydefault.io).*
+## 👥 User management
+
+| Command | What it does |
+| :--- | :--- |
+| `whoami` | Current username |
+| `id` | UID, GID and groups (permission troubleshooting) |
+| `sudo adduser john` | Create a user interactively (home directory, group, password) |
+| `sudo passwd john` | Set/change a user's password (non-root users change only their own) |
+| `sudo deluser john` | Delete a user; `--remove-home` also deletes the home directory |
+| `sudo usermod -aG sudo john` | Add user to a group (`-a` append, do not remove others) |
+| `groups john` | Show a user's groups |
+
+User must log out and back in for group changes to take effect. **Common groups:** `sudo` administrative privileges · `plugdev` access to device files · `dip` system software installation · `video` access to video devices. **User files:** `/etc/passwd` account information · `/etc/shadow` encrypted passwords (root only) · `/etc/group` group information.
+
+> ⚠️ Root has full access — always use `sudo` for administrative commands, and be careful deleting users: data can be lost.
+
+## 🧭 Navigation extras
+
+- `clear` (or **Ctrl + L**) clears the screen; `reset` resets the terminal — neither deletes files or history
+- `cd` / `cd ~` home · `cd ..` up one level · `cd ../..` up two · `cd /` root · `cd -` previous directory · `cd /path/to/folder` absolute path · `cd ~/folder` inside your home
+- `pwd` shows where you are; `ls -la` lists everything including hidden files
+- Linux is case-sensitive: `Documents` ≠ `documents`. Tab autocompletes folder names
+- ⚠️ No Recycle Bin in Linux by default — `rm -r` deletes permanently
+
+*Compiled from study material collected by Radu; original series by DataWarlord Official (@datawarlord_official), filesystem deep-dive by SecureByDefault (@securebydefault.io), terminal/navigation/user-management charts by @linux_learning_hub.*
 
 Made by Encryption Enchanter — Petcu Radu Valentin
