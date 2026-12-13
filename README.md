@@ -11,6 +11,9 @@ All the commands I use daily in cybersecurity, gathered in one place.
 - 🔧 [`git-commands.md`](git-commands.md) — Git & GitHub commands
 - 🐍 [`python-security.md`](python-security.md) — Useful Python functions for security
 - 🔤 [`cybersecurity-acronyms.md`](cybersecurity-acronyms.md) — 99 cybersecurity acronyms by category
+- 🌐 [`security-websites.md`](security-websites.md) — 20 free security websites to bookmark
+- 🔎 [`linux-investigation.md`](linux-investigation.md) — 15 Linux commands to investigate suspicious activity
+- 🔌 [`mac-address.md`](mac-address.md) — MAC address explained: structure, IP vs MAC, OSI layer
 
 ## Why?
 
