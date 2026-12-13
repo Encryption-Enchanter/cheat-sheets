@@ -31,6 +31,7 @@ All the commands I use daily in cybersecurity, gathered in one place.
 14. [`burp-suite.md`](burp-suite.md) — web testing: proxy, repeater, intruder, decoder
 15. [`osint-tools.md`](osint-tools.md) — reverse image, EXIF/metadata forensics (and how to protect your own photos)
 16. [`pentest-commands.md`](pentest-commands.md) — commands by phase: recon → web → network → system → exploitation
+17. [`kali-tools.md`](kali-tools.md) — Kali tools by category: info gathering, wireless, password auditing, forensics
 
 > ⚠️ Section 4 is for **your own lab or systems you have explicit written permission to test** — see the ethical-use disclaimer below.
 

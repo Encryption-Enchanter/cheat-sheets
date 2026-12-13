@@ -19,6 +19,38 @@ Essential Windows commands for diagnostics, networking and cleanup. Run them in 
 
 - `del /q/f/s %TEMP%\*` — Delete files in your temporary folder and its subfolders
 
+## 25 Windows IT commands
+
+Some commands require parameters, elevated privileges, or additional installation.
+
+| Command | What it does |
+| :--- | :--- |
+| `systeminfo` | View system details |
+| `hostname` | Show computer name |
+| `whoami` | Show current identity |
+| `tasklist` | List active processes |
+| `pnputil` | Manage driver store |
+| `winget` | Manage installed apps |
+| `sc query` | Check service status |
+| `wevtutil` | Read Windows events |
+| `schtasks` | List scheduled tasks |
+| `gpresult` | Check applied policies |
+| `ipconfig` | View IP configuration |
+| `nslookup` | Query DNS records |
+| `ping` | Test host reachability |
+| `tracert` | Trace network hops |
+| `netstat` | List network sessions |
+| `route` | Inspect IP routes |
+| `getmac` | Show MAC addresses |
+| `net use` | Show network mappings |
+| `chkdsk` | Check volume errors |
+| `sfc` | Verify system files |
+| `dism` | Service OS images |
+| `robocopy` | Copy files reliably |
+| `icacls` | View file permissions |
+| `powercfg` | Check power settings |
+| `perfmon` | Monitor performance |
+
 ## System32 vs SysWOW64 — why the names look backwards
 
 On 64-bit Windows 11:
