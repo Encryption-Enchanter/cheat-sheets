@@ -234,6 +234,30 @@ Most attacks and defenses are TCP-aware: port scans probe TCP, firewalls track T
 
 > When you inherit any network, first document its addressing: subnets, gateways, which addresses are public. You cannot defend a network you cannot map.
 
+## What a computer network is
+
+A computer network is two or more computing devices linked by a **transmission medium** (cables or wireless signals) that follow common rules, called **protocols**, so they can exchange data. Devices are called **hosts** when they use the network, or **nodes** when counting every connected point, including networking equipment.
+
+> A network is devices plus connections plus agreed rules. Security work is the study of how those rules are followed, bent, or broken.
+
+## How a router forwards: three steps
+
+1. **Decapsulate** — strip the incoming frame, read the destination IP from the packet header
+2. **Decide** — look the destination IP up in the routing table
+3. **Re-encapsulate and forward** — build a new frame for the outgoing interface: source MAC = router's outgoing interface, destination MAC = next hop
+
+A router processes millions of packets per second and drops packets it cannot deliver or queue.
+
+## Router management interfaces
+
+- **Web interface (HTTP/HTTPS)** — browser panel, common on home routers; the most attacked surface on consumer devices
+- **SSH** — encrypted command-line access, the enterprise standard; Telnet sends credentials in plaintext and should never be used
+- **Console port** — physical serial connection for initial setup and recovery; requires physical access, itself a security boundary
+
+Secure administration: change default credentials immediately, strong unique credentials per device in a password manager, no WAN-side remote admin, HTTPS/SSH only, firmware updated (router vulnerabilities are exploited at scale by botnets), back up config before changes, review admin access regularly, log logins and config changes to a central server.
+
+> ⚠️ If you can reach your router's admin page from outside your network, so can everyone else.
+
 ---
 
 *Compiled from study material collected by Radu; original playbook pages by @tnjokersec.*
