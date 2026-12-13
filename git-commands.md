@@ -31,6 +31,10 @@ The commands I use to put my projects on GitHub.
 - `git log` — See the commit history
 - `git diff` — See what you changed
 - `git restore file` — Undo changes to a file
+- `git switch branch` — Switch to an existing branch (modern alternative to checkout)
+- `git switch -c branch` — Create and switch to a new branch
+- `git stash` — Temporarily save uncommitted changes
+- `git stash pop` — Reapply your stashed changes
 
 ## 📌 On GitHub.com — no terminal
 
