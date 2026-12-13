@@ -219,6 +219,16 @@ Four commands show where a request stops. Check in order — the first step that
 
 ---
 
-*Compiled from study material collected by Radu; original series by DataWarlord Official (@datawarlord_official), permissions deep-dive by Haruna Adoga (@haruna_adoga), troubleshooting by @DyogoCodes, network tools by @comptia.tutor.*
+## 🔎 Find anything fast
+
+| Tool | Command | What it does |
+| :--- | :--- | :--- |
+| **find** — search files by name | `find ~ -name "*.log"` | Walks through folders and lists every file that matches a name, size or date. Searches live, so always up to date. Add `-mtime -1` for files changed in the last day |
+| **grep -r** — search inside files | `grep -rn "timeout" .` | Searches text inside files, down through every folder. `-n` shows the line number, `-i` ignores upper/lower case |
+| **locate** — instant search by name | `locate nginx.conf` | Looks the name up in a pre-built index, so results come back instantly. Index updates about once a day — run `sudo updatedb` if a new file is missing |
+| **which** — where does this command live | `which python3` | Shows the full path of the program that runs when you type a command. Wrong version running? This shows which copy your PATH finds first |
+| **fd** — find, but friendlier | `fd report` | Modern, faster alternative to find: simple syntax, colored output, no flags to remember, skips `.git` and ignored files. Install from your package manager |
+
+*Compiled from study material collected by Radu; original series by DataWarlord Official (@datawarlord_official), permissions deep-dive by Haruna Adoga (@haruna_adoga), troubleshooting by @DyogoCodes, network tools by @comptia.tutor, find-anything-fast by @techfairyanna.*
 
 Made by Encryption Enchanter — Petcu Radu Valentin
