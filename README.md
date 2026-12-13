@@ -22,23 +22,24 @@ All the commands I use daily in cybersecurity, gathered in one place.
 9. [`python-security.md`](python-security.md) — Python basics aimed at security tasks
 10. [`security-websites.md`](security-websites.md) — 20 free sites to bookmark
 11. [`genai-project-structure.md`](genai-project-structure.md) — how a GenAI/LLM project is laid out
-12. [`interview-tips.md`](interview-tips.md) — answer interview questions with definition + mechanism + use case
+12. [`design-patterns.md`](design-patterns.md) — Strategy, Observer, Adapter, CQRS
+13. [`interview-tips.md`](interview-tips.md) — answer interview questions with definition + mechanism + use case
 
 ### 3. Defence — investigate and protect
-13. [`linux-investigation.md`](linux-investigation.md) — 15 commands to investigate suspicious activity
-14. [`linux-ops.md`](linux-ops.md) — files, logs, permissions, processes, disk, RAM, tracing a request
-15. [`cisco-troubleshooting.md`](cisco-troubleshooting.md) — trace a user to their port and VLAN in two commands
-16. [`blue-purple-team.md`](blue-purple-team.md) — blue team defenders and purple team collaboration tools
-17. [`nsa-tools.md`](nsa-tools.md) — NSA open-source tools: Ghidra, SELinux, GRASSMARLIN, NiFi, Accumulo, DCP, SIMP
-18. [`wireshark.md`](wireshark.md) — display & capture filters, TCP flags, DNS/HTTP hunting
+14. [`linux-investigation.md`](linux-investigation.md) — 15 commands to investigate suspicious activity
+15. [`linux-ops.md`](linux-ops.md) — files, logs, permissions, processes, disk, RAM, tracing a request
+16. [`cisco-troubleshooting.md`](cisco-troubleshooting.md) — trace a user to their port and VLAN in two commands
+17. [`blue-purple-team.md`](blue-purple-team.md) — blue team defenders and purple team collaboration tools
+18. [`nsa-tools.md`](nsa-tools.md) — NSA open-source tools: Ghidra, SELinux, GRASSMARLIN, NiFi, Accumulo, DCP, SIMP
+19. [`wireshark.md`](wireshark.md) — display & capture filters, TCP flags, DNS/HTTP hunting
 
 ### 4. Offence — lab only, written permission only
-19. [`nmap.md`](nmap.md) — network scanning
-20. [`burp-suite.md`](burp-suite.md) — web testing: proxy, repeater, intruder, decoder
-21. [`osint-tools.md`](osint-tools.md) — reverse image, EXIF/metadata forensics (and how to protect your own photos)
-22. [`pentest-commands.md`](pentest-commands.md) — commands by phase: recon → web → network → system → exploitation
-23. [`kali-tools.md`](kali-tools.md) — Kali tools by category: info gathering, wireless, password auditing, forensics
-24. [`attack-techniques.md`](attack-techniques.md) — buffer overflow, MITM, process injection, DLL side-loading
+20. [`nmap.md`](nmap.md) — network scanning
+21. [`burp-suite.md`](burp-suite.md) — web testing: proxy, repeater, intruder, decoder
+22. [`osint-tools.md`](osint-tools.md) — reverse image, EXIF/metadata forensics (and how to protect your own photos)
+23. [`pentest-commands.md`](pentest-commands.md) — commands by phase: recon → web → network → system → exploitation
+24. [`kali-tools.md`](kali-tools.md) — Kali tools by category: info gathering, wireless, password auditing, forensics
+25. [`attack-techniques.md`](attack-techniques.md) — buffer overflow, MITM, process injection, DLL side-loading
 
 > ⚠️ Section 4 is for **your own lab or systems you have explicit written permission to test** — see the ethical-use disclaimer below.
 

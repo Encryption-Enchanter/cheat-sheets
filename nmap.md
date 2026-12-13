@@ -85,6 +85,57 @@ sudo nmap -sn 192.168.1.0/24
 | Scan a subnet | `nmap <ip-address>/24` |
 | Scan targets from a text file | `nmap -iL <list.txt>` |
 
+## 🔍 Discovery, ports & detection
+
+| Goal | Syntax |
+| :--- | :--- |
+| Ignore discovery (treat host as up) | `nmap -Pn <target>` |
+| Host discovery only | `nmap -sn <target>` (old name: `-sP`) |
+| Scan a single port | `nmap -p <port> <target>` |
+| Scan a range of ports | `nmap -p <first>-<last> <target>` |
+| Scan all 65535 ports | `nmap -p- <target>` |
+| TCP and UDP ports together | `nmap -p U:<port>,T:<port> <target>` |
+| Fast port scan | `nmap -F -v <target>` |
+| No randomised port order | `nmap -r -v <target>` |
+| Top N ports | `nmap --top-ports <N> -v <target>` |
+| Port ratio scan | `nmap --port-ratio <0-1> -v <target>` |
+| Service detection | `nmap -sV <target>` |
+| Light service detection | `nmap -sV --version-intensity 0 <target>` |
+| Aggressive service detection | `nmap -sV --version-intensity 5 <target>` |
+| OS detection | `nmap -O <target>` |
+| OS detection, limited tries | `nmap -O --max-os-tries <N> <target>` |
+| OS detection, promising hosts only | `nmap -O --osscan-limit <target>` |
+| OS detection, guess aggressively | `nmap -O --osscan-guess <target>` (alias `--fuzzy`) |
+| OS via SMB script | `nmap --script smb-os-discovery <target>` |
+
+## 📜 NSE scripts
+
+| Goal | Syntax |
+| :--- | :--- |
+| Default safe scripts | `nmap -sC <target>` |
+| Help for a script | `nmap --script-help=<scriptname>` |
+| Specific script | `nmap --script=<scriptname>.nse <target>` |
+| Set of scripts | `nmap --script="http-*" <target>` |
+| Script arguments | `nmap --script=<scriptname> --script-args=<args> <target>` |
+
+## 💾 Output formats
+
+| Format | Syntax |
+| :--- | :--- |
+| Normal | `nmap -oN file.txt <target>` |
+| XML | `nmap -oX file.xml <target>` |
+| Grepable | `nmap -oG file.txt <target>` |
+| Script-kiddie (joke format) | `nmap -oS file.txt <target>` |
+| All formats | `nmap -oA basename <target>` |
+
+## 🚪 Port-knocking
+
+An obfuscation-as-security technique: a service port stays closed until the client "knocks" on a secret sequence of ports. Brute-forcing the knock sequence looks like:
+
+```bash
+for x in {1..10000}; do nmap -Pn -p $x <server_ip>; done
+```
+
 - Scan **only** your own network, or with permission!
 - Nmap is a defence tool, not an attack tool.
 - Never scan other people's IPs without agreement — it's illegal!
