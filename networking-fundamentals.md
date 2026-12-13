@@ -116,6 +116,54 @@ The **MAC address table (CAM table)** maps each known MAC to a switch port and V
 
 > The CAM table is the switch's source of truth. The **MAC flooding attack** fills it with fake entries so the switch stops making smart forwarding decisions. Monitor table size and unexpected growth as a Layer 2 health signal.
 
+## Subnet masks and the default gateway
+
+An IP address alone does not say which part names the network and which names the device — the **subnet mask** draws that line. In `255.255.255.0`, the 255s mark the network portion and the 0 the host portion: 192.168.10.10 with that mask is on network 192.168.10.0, and 192.168.10.1–192.168.10.254 are local.
+
+The **default gateway** is the router address used when the destination is on a different network — the route of last resort, used when no more specific route matches. Without a correct gateway, a computer talks to its neighbors but reaches nothing beyond its own network.
+
+> "Can reach LAN, cannot reach internet" almost always points at the gateway or the router beyond it. A too-broad mask can silently expose a host: it may treat remote addresses as local and skip the firewall at the gateway.
+
+## Client and server
+
+Clients request, servers provide. Attackers usually target servers for data and compromise clients for entry.
+
+## Router vs switch: Layer 3 vs Layer 2
+
+| Feature | Switch (Layer 2) | Router (Layer 3) |
+| :--- | :--- | :--- |
+| Forwards based on | MAC address | IP address |
+| Data unit | Frame | Packet |
+| Separates networks | No — connects devices within one subnet | Yes — connects different subnets |
+| Broadcast domain | Forwards broadcasts | Stops broadcasts; each interface starts a new one |
+| Decision table | MAC address table (learned) | Routing table (configured or learned) |
+
+Attackers think in layers: Layer 2 tricks like ARP spoofing do not cross routers, because routers terminate broadcasts and rebuild frames. Segmenting with routers limits how far a breach can spread.
+
+> **Routing changes frames, not IP addresses** (unless NAT is applied).
+
+## Practical routing commands
+
+**Windows:** `ipconfig` IP/mask/gateway (read the active adapter; beware VPN/virtual adapters and IPv6 confusion) · `route print` your own routing table — the `0.0.0.0` row is the default gateway, "On-link" means direct delivery, no router · `tracert` hop-by-hop path; first hop is your gateway, asterisks do not always mean failure.
+
+**Linux:** `ip addr` interfaces and addresses with prefix lengths (ignore loopback `lo`) · `ip route` routing table — the `default via` line is your gateway; a missing default line means no internet-bound traffic can leave, a second default from a VPN changes all routing · `ping` ICMP echo — "Destination Host Unreachable" suggests local routing/ARP trouble, "Request timed out" may just be a firewall dropping probes · `traceroute` / `tracepath` (tracepath needs no special privileges).
+
+> Learn what normal looks like on your own machine first. Every troubleshooting session and investigation starts by comparing "now" against "normal."
+
+## Troubleshooting: PC cannot reach the other subnet
+
+Work the checks in order; each rules out one cause:
+
+1. **Local network healthy?** Ping the gateway. Failure = local: cable/Wi-Fi, IP config, switch
+2. **Gateway configured?** Check `ipconfig` / `ip route`. Missing/wrong gateway is the most common cause of "local works, remote does not"
+3. **Router alive and forwarding?** Both interfaces up, routing table contains the far subnet. A down interface removes its connected route
+4. **Far side knows the way back?** Routing must work in both directions
+5. **ACL blocking?** Check both interfaces; remember order and direction
+6. **Host firewall blocking?** Ping failing while TCP connects is the classic symptom
+7. **NAT interfering?** Between private subnets there should be no NAT; wrongly applied NAT breaks the return path
+
+Document what you find at each step — in a SOC, that record is your evidence trail. Attackers cause exactly these symptoms: a rogue DHCP server handing out a wrong gateway, a malicious static route. Troubleshooting skill and investigation skill are the same skill applied to different causes.
+
 ---
 
 *Compiled from study material collected by Radu; original playbook pages by @tnjokersec.*
