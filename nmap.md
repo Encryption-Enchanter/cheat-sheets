@@ -85,6 +85,22 @@ sudo nmap -sn 192.168.1.0/24
 | Scan a subnet | `nmap <ip-address>/24` |
 | Scan targets from a text file | `nmap -iL <list.txt>` |
 
+## 🧱 Basic command syntax
+
+```
+nmap [scan type] [options] [target]
+```
+
+Example: `nmap -sS -p 22,80 10.0.0.5 -oN scan.txt`
+
+**Target specification:** `nmap 10.0.0.5` one host · `nmap 10.0.0.5 10.0.0.6` listed hosts · `nmap 10.0.0.1-50` IP range · `nmap 10.0.0.0/24` whole subnet · `nmap -iL targets.txt` targets from file · `--exclude 10.0.0.1` skip listed hosts.
+
+**Common scan techniques:** `-sS` TCP SYN ("stealth"), fast, default as root · `-sT` TCP connect, no root needed · `-sU` UDP scan, slower · `-sA` TCP ACK scan, maps firewall rules.
+
+**Timing:** `-T0` to `-T5` timing templates (0 paranoid/slowest → 5 insane/fastest; `-T4` is the common fast choice).
+
+**Beginner examples:** `nmap -A 10.0.0.5` versions+OS+scripts+traceroute · `nmap -sV -p 80,443 10.0.0.5` web service versions · `nmap -O 10.0.0.5` guess the OS · `nmap -sC -sV -oA lab 10.0.0.0/24` default scripts + versions, saved · `nmap -sn 10.0.0.0/24` hosts up, no port scan · `nmap -T4 -F 10.0.0.0/24` quick subnet scan.
+
 ## 🔍 Discovery, ports & detection
 
 | Goal | Syntax |
