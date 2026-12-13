@@ -220,6 +220,12 @@
 | **Proxy Server** | Sits between users and the internet and forwards requests for them |
 | **Network Segmentation** | Splitting a network into zones so one breach can't reach everything |
 
+## 14. Beginner terms, plain English
+
+**Network & defence:** **Firewall** filters traffic in and out of a network based on rules · **VPN** an encrypted tunnel for your traffic across the internet · **IDS** watches network traffic and raises an alert on anything suspicious · **IPS** like an IDS, but it blocks the bad traffic too · **SIEM** pulls logs into one place so analysts can spot attacks · **SOC** the team that watches for and responds to security alerts · **EDR** software on laptops and servers that spots and stops threats · **TLS** encrypts data between your browser and a website (the padlock) · **Patch** an update that fixes a security flaw.
+
+**Identity & access:** **MFA** logging in with two or more proofs, like a password plus a code · **IAM** controls who people are and what they are allowed to reach · **Least Privilege** give each person only the access they need, nothing more · **SSO** one login that gets you into many apps · **RBAC** access is granted by job role rather than person by person.
+
 ---
 
 *Compiled from study material collected by Radu; original lists by @cyber.dojo.app (Cyber Dojo), DeanCyber.tech and NextGen IT (@nextgen.it69).*
