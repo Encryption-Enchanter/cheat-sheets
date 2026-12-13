@@ -14,28 +14,29 @@ All the commands I use daily in cybersecurity, gathered in one place.
 3. [`windows-commands.md`](windows-commands.md) — Windows diagnostics, System32 vs SysWOW64, Sysinternals
 4. [`mac-address.md`](mac-address.md) — MAC vs IP, and where they sit in the OSI model
 5. [`osi-layers.md`](osi-layers.md) — the 7 OSI layers and their protocols (CCNA essential)
-6. [`cybersecurity-acronyms.md`](cybersecurity-acronyms.md) — keep open while reading; look terms up as they appear
+6. [`crypto-concepts.md`](crypto-concepts.md) — cryptographic downgrade attacks and TLS hardening
+7. [`cybersecurity-acronyms.md`](cybersecurity-acronyms.md) — keep open while reading; look terms up as they appear
 
 ### 2. Daily tools — work like a professional
-7. [`git-commands.md`](git-commands.md) — version control for everything you build
-8. [`python-security.md`](python-security.md) — Python basics aimed at security tasks
-9. [`security-websites.md`](security-websites.md) — 20 free sites to bookmark
-10. [`genai-project-structure.md`](genai-project-structure.md) — how a GenAI/LLM project is laid out
-11. [`interview-tips.md`](interview-tips.md) — answer interview questions with definition + mechanism + use case
+8. [`git-commands.md`](git-commands.md) — version control for everything you build
+9. [`python-security.md`](python-security.md) — Python basics aimed at security tasks
+10. [`security-websites.md`](security-websites.md) — 20 free sites to bookmark
+11. [`genai-project-structure.md`](genai-project-structure.md) — how a GenAI/LLM project is laid out
+12. [`interview-tips.md`](interview-tips.md) — answer interview questions with definition + mechanism + use case
 
 ### 3. Defence — investigate and protect
-12. [`linux-investigation.md`](linux-investigation.md) — 15 commands to investigate suspicious activity
-13. [`linux-ops.md`](linux-ops.md) — files, logs, permissions, processes, disk, RAM, tracing a request
-14. [`cisco-troubleshooting.md`](cisco-troubleshooting.md) — trace a user to their port and VLAN in two commands
-15. [`blue-purple-team.md`](blue-purple-team.md) — blue team defenders and purple team collaboration tools
-16. [`nsa-tools.md`](nsa-tools.md) — NSA open-source tools: Ghidra, SELinux, GRASSMARLIN, NiFi, Accumulo, DCP, SIMP
+13. [`linux-investigation.md`](linux-investigation.md) — 15 commands to investigate suspicious activity
+14. [`linux-ops.md`](linux-ops.md) — files, logs, permissions, processes, disk, RAM, tracing a request
+15. [`cisco-troubleshooting.md`](cisco-troubleshooting.md) — trace a user to their port and VLAN in two commands
+16. [`blue-purple-team.md`](blue-purple-team.md) — blue team defenders and purple team collaboration tools
+17. [`nsa-tools.md`](nsa-tools.md) — NSA open-source tools: Ghidra, SELinux, GRASSMARLIN, NiFi, Accumulo, DCP, SIMP
 
 ### 4. Offence — lab only, written permission only
-17. [`nmap.md`](nmap.md) — network scanning
-18. [`burp-suite.md`](burp-suite.md) — web testing: proxy, repeater, intruder, decoder
-19. [`osint-tools.md`](osint-tools.md) — reverse image, EXIF/metadata forensics (and how to protect your own photos)
-20. [`pentest-commands.md`](pentest-commands.md) — commands by phase: recon → web → network → system → exploitation
-21. [`kali-tools.md`](kali-tools.md) — Kali tools by category: info gathering, wireless, password auditing, forensics
+18. [`nmap.md`](nmap.md) — network scanning
+19. [`burp-suite.md`](burp-suite.md) — web testing: proxy, repeater, intruder, decoder
+20. [`osint-tools.md`](osint-tools.md) — reverse image, EXIF/metadata forensics (and how to protect your own photos)
+21. [`pentest-commands.md`](pentest-commands.md) — commands by phase: recon → web → network → system → exploitation
+22. [`kali-tools.md`](kali-tools.md) — Kali tools by category: info gathering, wireless, password auditing, forensics
 
 > ⚠️ Section 4 is for **your own lab or systems you have explicit written permission to test** — see the ethical-use disclaimer below.
 

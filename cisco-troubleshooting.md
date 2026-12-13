@@ -11,6 +11,28 @@ A user says they're in the wrong VLAN. Don't guess — trace **user → MAC → 
 
 > 💡 The chain to remember: **user → MAC → port → VLAN**. Two commands, no guessing. A classic interview scenario — save it.
 
+## 🌐 Cisco IPv6 configuration
+
+**Enable IPv6 globally** (turns on IPv6 routing):
+```
+Router1# configure terminal
+Router1(config)# ipv6 unicast-routing
+```
+
+**Enable IPv6 on an interface** (creates the link-local address):
+```
+Router1(config)# interface FastEthernet0/0
+Router1(config-if)# ipv6 enable
+Router1(config-if)# no shutdown
+```
+
+**Configure an address with EUI-64** (host part built from the MAC address):
+```
+Router1(config)# interface FastEthernet0/0
+Router1(config-if)# ipv6 address 2001:AAAA:BBBB:CCCC::/64 eui-64
+Router1(config-if)# end
+```
+
 ## 🧪 Lab: DNS server configuration in Packet Tracer
 
 1. Build the topology: DNS server + switch + PCs/laptops, cabled to the switch
