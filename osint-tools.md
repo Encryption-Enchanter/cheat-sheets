@@ -70,8 +70,46 @@ Photos can carry hidden metadata (EXIF): camera model, timestamps, and sometimes
 | **Google Dorking** | Advanced search operators to find exposed information |
 | **Wayback Machine** | Archived versions of websites (web.archive.org) |
 
+## 🕵️ The OSINT Detective — essential commands
+
+**Sherlock** — username investigation across hundreds of platforms:
+- `sherlock <username>` — search a username across many platforms
+- `sherlock <username> -o results.txt` — save results to a file
+- `sherlock <username> --print-found` — show only platforms where it was found
+- `sherlock <username> --tor` — search via Tor for more privacy
+
+**Maltego** — link analysis: visualise relationships between people, domains, companies:
+- `maltego` — start Maltego (CE)
+- Run a **transform** on a selected entity from the Transform Hub
+- Import CSV/graph files with multiple entities; export the investigation graph for later analysis
+
+**theHarvester** — emails, subdomains, hosts, IPs from public sources:
+- `theHarvester -d example.com -b all` — search all available sources
+- `theHarvester -d example.com -b google` — Google only
+- `theHarvester -d example.com -l 500 -b all -f results.html` — limit results, save to HTML
+- `theHarvester -d example.com -b linkedin` — LinkedIn only
+
+**SpiderFoot** — automated OSINT, correlates domains/IPs/emails/usernames:
+- `python3 sf.py -l` — list all available modules
+- `python3 sf.py -s example.com` — start an investigation on a domain
+- `python3 sf.py -s example.com -m all` — use all modules for a full scan
+- `python3 sf.py -s example.com -o results` — save results to a directory
+
+**Shodan** — search engine for internet-connected devices, services and systems:
+- `port:80` — devices with HTTP
+- `port:443 country:RO` — HTTPS devices in a country
+- `org:"Vodafone"` — devices from a specific organisation
+- `os:"Windows"` — devices running Windows
+- `product:"Apache"` — devices using Apache server
+
+**ExifTool** — read/analyse metadata (camera details, timestamps, GPS):
+- `exiftool image.jpg` — show all metadata
+- `exiftool -gps:all image.jpg` — extract only GPS location data
+- `exiftool -DateTimeOriginal image.jpg` — original creation date/time
+- `exiftool -a -u -g1 image.jpg` — all metadata including hidden, detailed view
+
 ---
 
-*Compiled from study material collected by Radu; original lists by @korvexia and Prince Coder (@mohsin.coder).*
+*Compiled from study material collected by Radu; original lists by @korvexia, Prince Coder (@mohsin.coder) and @anastasis_king.*
 
 Made by Encryption Enchanter — Petcu Radu Valentin
