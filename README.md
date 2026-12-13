@@ -28,13 +28,14 @@ All the commands I use daily in cybersecurity, gathered in one place.
 13. [`linux-ops.md`](linux-ops.md) — files, logs, permissions, processes, disk, RAM, tracing a request
 14. [`cisco-troubleshooting.md`](cisco-troubleshooting.md) — trace a user to their port and VLAN in two commands
 15. [`blue-purple-team.md`](blue-purple-team.md) — blue team defenders and purple team collaboration tools
+16. [`nsa-tools.md`](nsa-tools.md) — NSA open-source tools: Ghidra, SELinux, GRASSMARLIN, NiFi, Accumulo, DCP, SIMP
 
 ### 4. Offence — lab only, written permission only
-16. [`nmap.md`](nmap.md) — network scanning
-17. [`burp-suite.md`](burp-suite.md) — web testing: proxy, repeater, intruder, decoder
-18. [`osint-tools.md`](osint-tools.md) — reverse image, EXIF/metadata forensics (and how to protect your own photos)
-19. [`pentest-commands.md`](pentest-commands.md) — commands by phase: recon → web → network → system → exploitation
-20. [`kali-tools.md`](kali-tools.md) — Kali tools by category: info gathering, wireless, password auditing, forensics
+17. [`nmap.md`](nmap.md) — network scanning
+18. [`burp-suite.md`](burp-suite.md) — web testing: proxy, repeater, intruder, decoder
+19. [`osint-tools.md`](osint-tools.md) — reverse image, EXIF/metadata forensics (and how to protect your own photos)
+20. [`pentest-commands.md`](pentest-commands.md) — commands by phase: recon → web → network → system → exploitation
+21. [`kali-tools.md`](kali-tools.md) — Kali tools by category: info gathering, wireless, password auditing, forensics
 
 > ⚠️ Section 4 is for **your own lab or systems you have explicit written permission to test** — see the ethical-use disclaimer below.
 
