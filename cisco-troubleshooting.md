@@ -33,6 +33,28 @@ Router1(config-if)# ipv6 address 2001:AAAA:BBBB:CCCC::/64 eui-64
 Router1(config-if)# end
 ```
 
+## 🧭 OSPFv3 configuration (IPv6)
+
+OSPFv3 runs over IPv6, uses link-local addresses (fe80::/10) for neighbours, and is configured **per interface** with its area — there are no `network` statements like OSPFv2.
+
+```
+R1# configure terminal
+R1(config)# ipv6 unicast-routing
+R1(config)# interface g0/0
+R1(config-if)# ipv6 address 2001:db8:1::1/64
+R1(config-if)# ipv6 ospf 1 area 0
+R1(config-if)# no shutdown
+R1(config)# interface g0/1
+R1(config-if)# ipv6 address 2001:db8:2::1/64
+R1(config-if)# ipv6 ospf 1 area 0
+R1(config-if)# no shutdown
+R1(config)# ipv6 router ospf 1
+R1(config-rtr)# router-id 1.1.1.1
+R1(config)# end
+```
+
+> ⚠️ The router-id is still a 32-bit dotted value, even in IPv6. The process command is `ipv6 router ospf 1` (not `router ospf 1`, which is the IPv4 form).
+
 ## 🛡️ DHCP snooping — stop rogue DHCP servers
 
 A rogue DHCP server hands clients fake IP/gateway/DNS settings and hijacks their traffic. DHCP snooping makes the switch drop DHCP *server* messages (offers/acks) on **untrusted** ports; only the port toward the real DHCP server is **trusted**.
