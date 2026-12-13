@@ -38,6 +38,7 @@ All the commands I use daily in cybersecurity, gathered in one place.
 21. [`osint-tools.md`](osint-tools.md) — reverse image, EXIF/metadata forensics (and how to protect your own photos)
 22. [`pentest-commands.md`](pentest-commands.md) — commands by phase: recon → web → network → system → exploitation
 23. [`kali-tools.md`](kali-tools.md) — Kali tools by category: info gathering, wireless, password auditing, forensics
+24. [`attack-techniques.md`](attack-techniques.md) — buffer overflow, MITM, process injection, DLL side-loading
 
 > ⚠️ Section 4 is for **your own lab or systems you have explicit written permission to test** — see the ethical-use disclaimer below.
 

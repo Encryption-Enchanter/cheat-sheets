@@ -47,8 +47,30 @@ How to answer: not one vague line, but a clear definition with the mechanism and
 ❌ "const cannot change."
 ✅ `var` is function-scoped and can be hoisted in confusing ways. `let` and `const` are block-scoped, and `const` prevents reassignment of the binding.
 
+## Web security testing — Q&A
+
+**Primary goal of web application security testing?**
+To identify security flaws before they are exploited by attackers.
+
+**Primary focus of web application penetration testing?**
+Identifying and exploiting vulnerabilities to validate risks.
+
+**Security testing vs penetration testing?**
+Security testing is broader and includes both manual and automated techniques, while penetration testing focuses on manual exploitation of vulnerabilities.
+
+**Purpose of code review and static analysis?**
+To identify coding flaws and security misconfigurations.
+
+**Why do organisations run bug bounty programs?**
+To involve a broader pool of external experts in identifying vulnerabilities.
+
+**Automated tool commonly used in web app security testing?**
+Burp Suite.
+
+**OWASP risk rating:** Likelihood (threat agent + vulnerability factors) × Impact (technical + business) → overall risk severity (Note / Low / Moderate / High / Critical).
+
 ---
 
-*Compiled from study material collected by Radu; original series by DataWarlord Official (@datawarlord_official).*
+*Compiled from study material collected by Radu; original series by DataWarlord Official (@datawarlord_official) and NTECH (@ordunoble).*
 
 Made by Encryption Enchanter — Petcu Radu Valentin
