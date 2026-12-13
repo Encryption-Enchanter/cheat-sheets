@@ -33,6 +33,26 @@ Router1(config-if)# ipv6 address 2001:AAAA:BBBB:CCCC::/64 eui-64
 Router1(config-if)# end
 ```
 
+## 🛡️ DHCP snooping — stop rogue DHCP servers
+
+A rogue DHCP server hands clients fake IP/gateway/DNS settings and hijacks their traffic. DHCP snooping makes the switch drop DHCP *server* messages (offers/acks) on **untrusted** ports; only the port toward the real DHCP server is **trusted**.
+
+```
+Switch(config)# ip dhcp snooping
+Switch(config)# ip dhcp snooping vlan 10,20
+Switch(config)# interface fastethernet 0/1
+Switch(config-if)# ip dhcp snooping trust
+Switch(config)# interface fastethernet 0/2
+Switch(config-if)# ip dhcp snooping limit rate 5
+```
+
+- `ip dhcp snooping` — enable globally
+- `ip dhcp snooping vlan 10,20` — enable per VLAN
+- `ip dhcp snooping trust` — trusted port (toward the real DHCP server / uplinks)
+- `ip dhcp snooping limit rate 5` — rate-limit DHCP packets on untrusted ports (anti-DoS)
+
+> ⚠️ All ports are untrusted by default — if you forget the trust port, nobody gets an IP address.
+
 ## 🧪 Lab: DNS server configuration in Packet Tracer
 
 1. Build the topology: DNS server + switch + PCs/laptops, cabled to the switch
